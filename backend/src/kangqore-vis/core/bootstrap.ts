@@ -3,6 +3,7 @@ import { WAANDA } from '../../kangqore-view/waanda/WaandaBootstrap';
 import { KangqoreVisRegistry } from './KangqoreVisRegistry';
 import { KANGQORE_VIS_VERSION } from './types';
 import { KangqoreVisFlags, logFlagSummary } from './flags';
+import { KangqoreVisSeeder } from './KangqoreVisSeeder';
 
 import { registerDataSources } from '../data-sources';
 import { mountTechnicalSeoRoutes } from '../technical-seo/routes';
@@ -125,6 +126,16 @@ export function kangqoreVisBootstrap({ app }: KangqoreVisBootstrapOptions): void
   mountCronRoutes(app);
 
   KangqoreVisCronManager.initialize();
+
+  // Seed from the site manifests when a page has no blueprint yet: an empty
+  // database, or a page added to the site. One query when already in step.
+  if (KangqoreVisFlags.contentMapping() && KangqoreVisFlags.bootSeed()) {
+    KangqoreVisSeeder.runIfNeeded()
+      .then((report) => {
+        if (report) console.log(KangqoreVisSeeder.summarize(report));
+      })
+      .catch((err) => console.warn('[KangqoreVis] seed failed:', err instanceof Error ? err.message : err));
+  }
 
   const adapterCount = KangqoreVisRegistry.listAdapters().length;
   const cronJobs     = KangqoreVisCronManager.list();

@@ -524,30 +524,14 @@ app.use(express.static(frontendBuildPath));
 // The canonical route list is already generated for the sitemap, so it can also
 // authoritatively decide what does NOT exist. Only namespaces we can validate
 // exhaustively are checked; every other path keeps SPA behaviour untouched.
+import { loadSiteRoutes } from './kangqore-vis/core/sharedManifests';
 const VALIDATED_NAMESPACES = ['/services/', '/departments/'];
 
 let knownRoutes: Set<string> | null = null;
 function loadKnownRoutes(): Set<string> {
-  if (knownRoutes) return knownRoutes;
-  const candidates = [
-    path.resolve(__dirname, '../../shared/siteRoutes.json'),
-    path.resolve(process.cwd(), 'shared/siteRoutes.json'),
-    path.resolve(process.cwd(), '../shared/siteRoutes.json'),
-  ];
-  for (const file of candidates) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (Array.isArray(parsed?.routes) && parsed.routes.length) {
-        knownRoutes = new Set(parsed.routes.map((r: { path: string }) => r.path.replace(/\/$/, '')));
-        return knownRoutes;
-      }
-    } catch {
-      /* try next candidate */
-    }
-  }
-  // Manifest missing: fail open. A stale 404 is far worse than a soft 404.
-  console.warn('[soft404] siteRoutes.json not found — unknown-route detection disabled');
-  knownRoutes = new Set();
+  // Manifest missing: the set is empty and the check below fails open. A stale
+  // 404 is far worse than a soft 404. The loader logs the miss once.
+  knownRoutes ??= new Set(loadSiteRoutes().map((r) => r.path.replace(/\/$/, '')));
   return knownRoutes;
 }
 

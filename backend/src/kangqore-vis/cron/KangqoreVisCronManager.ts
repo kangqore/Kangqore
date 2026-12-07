@@ -49,8 +49,8 @@ const JOBS: KangqoreVisJobDescriptor[] = [
   {
     id: 'faq-sync-from-concierge',
     cron: '0 4 * * *',
-    description: 'Sync FAQs from concierge KB',
-    task: () => FaqBank.importFromKB(),
+    description: 'Sync FAQs from the knowledge base and the service pages',
+    task: () => FaqBank.importAll(),
   },
   {
     id: 'kpi-snapshot',

@@ -10,6 +10,8 @@ export const KangqoreVisFlags = {
   technicalSeo: () => bool('KANGQORE_VIS_TECHNICAL_SEO', true),
   performance: () => bool('KANGQORE_VIS_PERFORMANCE', true),
   contentMapping: () => bool('KANGQORE_VIS_CONTENT_MAPPING', true),
+  /** Seed from the site manifests at boot when a page has no blueprint. */
+  bootSeed: () => bool('KANGQORE_VIS_BOOT_SEED', true),
   informationArchitecture: () => bool('KANGQORE_VIS_INFORMATION_ARCHITECTURE', true),
   onPageSeo: () => bool('KANGQORE_VIS_ON_PAGE_SEO', true),
   internalLinking: () => bool('KANGQORE_VIS_INTERNAL_LINKING', true),

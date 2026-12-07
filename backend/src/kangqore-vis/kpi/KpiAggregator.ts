@@ -17,6 +17,7 @@ export class KpiAggregator {
 
     const blueprintCount = await prisma.kangqoreVisPageBlueprint.count();
     const publishedCount = await prisma.kangqoreVisPageBlueprint.count({ where: { status: 'PUBLISHED' } });
+    const reviewCount = await prisma.kangqoreVisPageBlueprint.count({ where: { status: 'REVIEW' } });
     const faqCount = await prisma.kangqoreVisFAQ.count({ where: { published: true } });
     const internalLinkCount = await prisma.kangqoreVisInternalLink.count();
     const cwvSamples = await prisma.kangqoreVisCwvSample.count();
@@ -27,6 +28,7 @@ export class KpiAggregator {
     const kpis: KpiCard[] = [
       { metric: 'pages_total', label: 'Page blueprints', source: 'kangqore-vis', value: blueprintCount, status: 'live' },
       { metric: 'pages_published', label: 'Published pages', source: 'kangqore-vis', value: publishedCount, status: 'live' },
+      { metric: 'pages_review', label: 'Pages in review', source: 'kangqore-vis', value: reviewCount, status: 'live' },
       { metric: 'faq_total', label: 'FAQ entries', source: 'kangqore-vis', value: faqCount, status: 'live' },
       { metric: 'internal_links', label: 'Internal links tracked', source: 'kangqore-vis', value: internalLinkCount, status: 'live' },
       { metric: 'cwv_samples', label: 'Web Vitals samples', source: 'kangqore-vis', value: cwvSamples, status: cwvSamples > 0 ? 'live' : 'empty' },

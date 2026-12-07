@@ -1,47 +1,14 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { SnippetBank } from './SnippetBank';
 import { prisma } from '../../lib/prisma';
+import { loadServiceIndex, type ServiceIndexEntry } from '../core/sharedManifests';
 
 const BASE_URL = process.env.PUBLIC_BASE_URL || 'https://kangqore.com';
 
-// Canonical service index emitted by scripts/generate-prerender.mjs.
-// The CMS-backed blueprint table is empty in practice, which previously left
-// the "## Pages" section blank — i.e. llms.txt told AI engines the site had no
-// content. This file is the authoritative floor.
-interface ServiceIndexEntry {
-  slug: string;
-  url: string;
-  name: string;
-  department: string;
-  description: string;
-  capabilities: string[];
-  faqs: { q: string; a: string }[];
-}
-
-let serviceIndexCache: ServiceIndexEntry[] | null = null;
-
-function loadServiceIndex(): ServiceIndexEntry[] {
-  if (serviceIndexCache) return serviceIndexCache;
-  const candidates = [
-    path.resolve(__dirname, '../../../../shared/serviceIndex.json'),
-    path.resolve(process.cwd(), 'shared/serviceIndex.json'),
-    path.resolve(process.cwd(), '../shared/serviceIndex.json'),
-  ];
-  for (const file of candidates) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(file, 'utf8'));
-      if (Array.isArray(parsed?.services) && parsed.services.length) {
-        serviceIndexCache = parsed.services as ServiceIndexEntry[];
-        return serviceIndexCache;
-      }
-    } catch {
-      /* try next candidate */
-    }
-  }
-  console.warn('[LlmsTxtGenerator] serviceIndex.json not found — llms.txt will omit service pages');
-  return [];
-}
+// The canonical service index (shared/serviceIndex.json, from
+// scripts/generate-prerender.mjs) is the floor for the services sections. The
+// CMS-backed blueprint table was empty in practice, which previously left the
+// "## Pages" section blank — i.e. llms.txt told AI engines the site had no
+// content.
 
 export class LlmsTxtGenerator {
   static async generate(): Promise<string> {
@@ -120,10 +87,13 @@ export class LlmsTxtGenerator {
       }
     }
 
-    if (blueprints.length) {
+    // Published service pages are already listed, with more detail, above.
+    const serviceUrls = new Set(services.map((s) => s.url));
+    const otherPages = blueprints.filter((b) => !serviceUrls.has(b.url));
+    if (otherPages.length) {
       lines.push('## Other pages');
       lines.push('');
-      for (const b of blueprints) {
+      for (const b of otherPages) {
         const desc = b.metaDescription ? ` — ${b.metaDescription}` : '';
         lines.push(`- [${b.pageName}](${BASE_URL}${b.url})${desc}`);
       }

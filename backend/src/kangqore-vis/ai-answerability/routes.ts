@@ -27,8 +27,9 @@ export function mountAiAnswerabilityRoutes(app: Express): void {
     res.status(201).json({ faq: created });
   });
 
+  // The general FAQs from the knowledge base, then each service page's FAQs.
   router.post('/faqs/import-kb', requireAuth, requireRole(['ADMIN']), async (_req, res) => {
-    res.json(await FaqBank.importFromKB());
+    res.json(await FaqBank.importAll());
   });
 
   router.get('/snippets', (_req, res) => {
