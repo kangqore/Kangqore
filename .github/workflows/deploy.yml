@@ -121,6 +121,12 @@ jobs:
     - name: Audit HATHAWAY (KEOS) manifest
       run: npm run audit:hathaway-manifest
 
+    # Website boundary gate. The browser and the page-speed ingest each decide
+    # which paths are website pages (lib/sitePaths.js, core/sitePaths.ts); this
+    # fails if the two lists drift or a prefix would exclude a siteRoutes page.
+    - name: Audit website boundary (telemetry only from website pages)
+      run: npm run audit:site-paths
+
     # Backend Build
     - name: Install Backend Dependencies
       working-directory: ./backend

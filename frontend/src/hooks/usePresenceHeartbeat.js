@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { getVisitorUuid } from './useVisitorIdentity'
+import { isOnWebsite } from '../lib/sitePaths'
 
 const BASE = import.meta.env.VITE_API_URL ?? ''
 const URL  = `${BASE}/api/public/visitor/heartbeat`
 const INTERVAL_MS = 30_000
 
 function beat() {
+  // Live presence lists website visitors; staff in the OS are not visitors.
+  if (!isOnWebsite()) return
   const uuid = getVisitorUuid()
   if (!uuid) return
   const body = JSON.stringify({ visitorUuid: uuid, path: window.location.pathname, title: document.title })
