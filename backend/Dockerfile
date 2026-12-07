@@ -19,6 +19,10 @@ COPY backend/prisma   ./prisma
 RUN npx prisma generate
 COPY backend/src      ./src
 COPY backend/tsconfig.json ./
+# Canonical site manifests (siteRoutes.json, serviceIndex.json, legacyRedirects.json).
+# The backend reads them from /app/shared for /sitemap.xml, /llms.txt, soft-404
+# detection and the VIS seeder; without them those outputs silently degrade.
+COPY shared /app/shared
 COPY --from=frontend-builder /app/frontend/build /app/frontend/build
 ENV NODE_ENV=production
 ENV PORT=3000

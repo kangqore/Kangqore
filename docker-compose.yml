@@ -92,6 +92,10 @@ services:
       - ./backend/uploads:/app/backend/uploads
       - ./backend/src:/app/backend/src
       - ./backend/prisma:/app/backend/prisma
+      # Canonical site manifests. /sitemap.xml, /llms.txt, soft-404 detection and
+      # the VIS seeder all read them from /app/shared; without this mount they
+      # silently degrade (a 1-URL sitemap, no services in llms.txt).
+      - ./shared:/app/shared:ro
       - ./frontend:/app/frontend
       - ./backend/tsconfig.json:/app/backend/tsconfig.json
       - ./backend/package.json:/app/backend/package.json
