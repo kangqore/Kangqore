@@ -113,11 +113,12 @@ const STATIC_URLS = [
   { loc: '/industries/information-services', priority: '0.6', changefreq: 'monthly' },
   { loc: '/industries/consumer-goods', priority: '0.6', changefreq: 'monthly' },
 
-  // Legal
-  { loc: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
-  { loc: '/terms-and-conditions', priority: '0.3', changefreq: 'yearly' },
-  { loc: '/cookie-policy', priority: '0.3', changefreq: 'yearly' },
-  { loc: '/accessibility-statement', priority: '0.3', changefreq: 'yearly' },
+  // Legal — the paths the app serves (frontend/src/routes/publicRoutes.jsx).
+  // `npm run audit:site-paths` fails if any URL here has no route.
+  { loc: '/privacy', priority: '0.3', changefreq: 'yearly' },
+  { loc: '/terms', priority: '0.3', changefreq: 'yearly' },
+  { loc: '/cookies', priority: '0.3', changefreq: 'yearly' },
+  { loc: '/accessibility', priority: '0.3', changefreq: 'yearly' },
 ];
 
 // ─── Build sitemap XML ─────────────────────────────────────────────────────────
@@ -189,20 +190,64 @@ function stripLastmod(s) {
 
 const totalUrls = STATIC_URLS.length + deptSlugs.length + serviceSlugs.length;
 
+// Machine-readable manifest for the backend. The dynamic /sitemap.xml route
+// shadows the static file at runtime, and it previously degraded to a
+// homepage-only sitemap whenever the CMS tables were empty — silently hiding
+// all 106 canonical URLs from crawlers. SitemapService now merges this
+// manifest so the static route set is always present; the KangqoreVis seeder
+// builds its page blueprints from it too.
+const MANIFEST_PATH = path.join(repoRoot, 'shared', 'siteRoutes.json');
+const manifest = {
+  generatedAt: new Date().toISOString(),
+  baseUrl: BASE_URL,
+  routes: [
+    ...STATIC_URLS.map((u) => ({
+      path: u.loc.replace(BASE_URL, '') || '/',
+      type: 'STATIC',
+      priority: u.priority,
+      changefreq: u.changefreq,
+    })),
+    ...deptSlugs.map((s) => ({
+      path: `/departments/${s}`,
+      type: 'DEPARTMENT',
+      priority: '0.9',
+      changefreq: 'monthly',
+    })),
+    ...serviceSlugs.map((s) => ({
+      path: `/services/${s}`,
+      type: 'SERVICE',
+      priority: '0.8',
+      changefreq: 'monthly',
+    })),
+  ],
+};
+
+// generatedAt changes on every run, so drift-checking compares the rest.
+function withoutGeneratedAt(m) {
+  const { generatedAt: _ignored, ...rest } = m;
+  return JSON.stringify(rest);
+}
+
 if (mode === 'check') {
+  const drift = [];
   if (!fs.existsSync(SITEMAP_PATH)) {
-    console.error(`DRIFT: ${path.relative(repoRoot, SITEMAP_PATH)} is missing.`);
+    drift.push(`${path.relative(repoRoot, SITEMAP_PATH)} is missing.`);
+  } else if (stripLastmod(fs.readFileSync(SITEMAP_PATH, 'utf8')) !== stripLastmod(newSitemap)) {
+    drift.push(`${path.relative(repoRoot, SITEMAP_PATH)} URL set does not match generated output.`);
+  }
+  // The backend reads this manifest, not sitemap.xml, so a stale copy here
+  // reaches /sitemap.xml, llms.txt and the VIS seed while sitemap.xml looks fine.
+  if (!fs.existsSync(MANIFEST_PATH)) {
+    drift.push(`${path.relative(repoRoot, MANIFEST_PATH)} is missing.`);
+  } else if (withoutGeneratedAt(JSON.parse(fs.readFileSync(MANIFEST_PATH, 'utf8'))) !== withoutGeneratedAt(manifest)) {
+    drift.push(`${path.relative(repoRoot, MANIFEST_PATH)} does not match generated output.`);
+  }
+  if (drift.length) {
+    for (const d of drift) console.error(`DRIFT: ${d}`);
+    console.error('       Run `npm run sitemap:generate` to fix.');
     process.exit(1);
   }
-  const current = fs.readFileSync(SITEMAP_PATH, 'utf8');
-  if (stripLastmod(current) !== stripLastmod(newSitemap)) {
-    console.error(
-      `DRIFT: ${path.relative(repoRoot, SITEMAP_PATH)} URL set does not match generated output.\n` +
-        `       Run \`npm run sitemap:generate\` to fix.`,
-    );
-    process.exit(1);
-  }
-  console.log(`no drift — ${totalUrls} URLs verified in sitemap.xml`);
+  console.log(`no drift — ${totalUrls} URLs verified in sitemap.xml and ${path.relative(repoRoot, MANIFEST_PATH)}`);
 } else {
   fs.mkdirSync(path.dirname(SITEMAP_PATH), { recursive: true });
   fs.writeFileSync(SITEMAP_PATH, newSitemap);
@@ -211,39 +256,9 @@ if (mode === 'check') {
       `(${STATIC_URLS.length} static + ${deptSlugs.length} departments + ${serviceSlugs.length} services = ${totalUrls} URLs)`,
   );
 
-  // Also emit a machine-readable manifest for the backend. The dynamic
-  // /sitemap.xml route shadows this static file at runtime, and it previously
-  // degraded to a homepage-only sitemap whenever the CMS tables were empty —
-  // silently hiding all 106 canonical URLs from crawlers. SitemapService now
-  // merges this manifest so the static route set is always present.
-  const manifestPath = path.join(repoRoot, 'shared', 'siteRoutes.json');
-  const manifest = {
-    generatedAt: new Date().toISOString(),
-    baseUrl: BASE_URL,
-    routes: [
-      ...STATIC_URLS.map((u) => ({
-        path: u.loc.replace(BASE_URL, '') || '/',
-        type: 'STATIC',
-        priority: u.priority,
-        changefreq: u.changefreq,
-      })),
-      ...deptSlugs.map((s) => ({
-        path: `/departments/${s}`,
-        type: 'DEPARTMENT',
-        priority: '0.9',
-        changefreq: 'monthly',
-      })),
-      ...serviceSlugs.map((s) => ({
-        path: `/services/${s}`,
-        type: 'SERVICE',
-        priority: '0.8',
-        changefreq: 'monthly',
-      })),
-    ],
-  };
-  fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
-  fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`);
+  fs.mkdirSync(path.dirname(MANIFEST_PATH), { recursive: true });
+  fs.writeFileSync(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
   console.log(
-    `wrote ${path.relative(repoRoot, manifestPath)} (${manifest.routes.length} routes)`,
+    `wrote ${path.relative(repoRoot, MANIFEST_PATH)} (${manifest.routes.length} routes)`,
   );
 }

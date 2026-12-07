@@ -14,6 +14,10 @@
 //      slash, no duplicates.
 //   4. No prefix excludes a real website page: every route in
 //      shared/siteRoutes.json is still a website path under the list.
+//   5. Every route in shared/siteRoutes.json is a page the app serves: it
+//      matches a <Route path> in frontend/src/routes/ or App.jsx. The sitemap
+//      listed /privacy-policy and three other legal URLs for seven months
+//      while the app served /privacy, so all four rendered the 404 page.
 //
 // Exit 0 on pass, non-zero on any failure.
 // ────────────────────────────────────────────────────────────────────────────────
@@ -74,10 +78,37 @@ const routes = JSON.parse(fs.readFileSync(path.join(repoRoot, ROUTES), 'utf8')).
 const excluded = routes.map((r) => r.path).filter((p) => !isWebsite(p));
 for (const p of excluded) fail(`${ROUTES} route "${p}" would be treated as a non-website page`);
 
+// 5. Every manifest route is served by the app. Absolute <Route path="/…">
+//    values only: ":param" segments match one segment, and wildcard routes are
+//    skipped because the catch-all 404 route would match anything.
+const ROUTE_DIR = 'frontend/src/routes';
+const routeFiles = fs.readdirSync(path.join(repoRoot, ROUTE_DIR))
+  .filter((f) => /\.(jsx|tsx|js|ts)$/.test(f))
+  .map((f) => `${ROUTE_DIR}/${f}`)
+  .concat('frontend/src/App.jsx');
+const appRoutes = new Set();
+for (const rel of routeFiles) {
+  const src = fs.readFileSync(path.join(repoRoot, rel), 'utf8');
+  for (const m of src.matchAll(/\bpath=["'](\/[^"']*)["']/g)) {
+    if (!m[1].includes('*')) appRoutes.add(m[1]);
+  }
+}
+const routeMatchers = [...appRoutes].map((pattern) => {
+  const source = pattern
+    .split('/')
+    .map((seg) => (seg.startsWith(':') ? '[^/]+' : seg.replace(/[.+?^${}()|[\]\\]/g, '\\$&')))
+    .join('/');
+  return new RegExp(`^${source}$`);
+});
+const unserved = routes.map((r) => r.path).filter((p) => !routeMatchers.some((re) => re.test(p)));
+if (appRoutes.size === 0) fail(`no <Route path> found under ${ROUTE_DIR}`);
+for (const p of unserved) fail(`${ROUTES} route "${p}" has no matching <Route path> in the app (it would render the 404 page)`);
+
 if (failures.length === 0) {
   console.log('✓ Website boundary audit pass:');
   console.log(`  • ${front.length} non-website prefixes, identical in frontend and backend`);
   console.log(`  • all ${routes.length} routes in ${ROUTES} remain website pages`);
+  console.log(`  • all ${routes.length} routes match a <Route path> in the app (${appRoutes.size} absolute routes read)`);
   process.exit(0);
 }
 

@@ -75,7 +75,7 @@ npx @axe-core/cli http://localhost:5050/services/agentic-ai    --tags wcag22aa
 
 **Browser extension alternative:** install the [axe DevTools](https://chrome.google.com/webstore/detail/axe-devtools-web-accessib/lhdoppojpmngadmnindnejefpokejbdd) Chrome extension and audit each page in DevTools.
 
-**Conformance target:** WCAG 2.2 AA across all public marketing pages. The site's formal commitment is published at `/accessibility-statement`.
+**Conformance target:** WCAG 2.2 AA across all public marketing pages. The site's formal commitment is published at `/accessibility`.
 
 ### SEO crawler (Screaming Frog / Sitebulb)
 

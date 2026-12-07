@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-09-16T16:37:06.676Z",
+  "generatedAt": "2026-12-07T04:07:37.168Z",
   "baseUrl": "https://kangqore.com",
   "routes": [
     {
@@ -207,25 +207,25 @@
       "changefreq": "monthly"
     },
     {
-      "path": "/privacy-policy",
+      "path": "/privacy",
       "type": "STATIC",
       "priority": "0.3",
       "changefreq": "yearly"
     },
     {
-      "path": "/terms-and-conditions",
+      "path": "/terms",
       "type": "STATIC",
       "priority": "0.3",
       "changefreq": "yearly"
     },
     {
-      "path": "/cookie-policy",
+      "path": "/cookies",
       "type": "STATIC",
       "priority": "0.3",
       "changefreq": "yearly"
     },
     {
-      "path": "/accessibility-statement",
+      "path": "/accessibility",
       "type": "STATIC",
       "priority": "0.3",
       "changefreq": "yearly"
