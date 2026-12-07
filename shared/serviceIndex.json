@@ -1,12 +1,14 @@
 {
-  "generatedAt": "2026-09-18T17:05:58.969Z",
+  "generatedAt": "2026-12-07T04:15:51.288Z",
   "baseUrl": "https://kangqore.com",
   "services": [
     {
       "slug": "agentic-ai",
       "url": "/services/agentic-ai",
       "name": "Agentic AI Services",
+      "title": "Agentic AI Services — Autonomous AI Agents | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "Kangqore builds production-grade agentic AI systems that reason, plan, and execute complex enterprise workflows — with oversight, audit trails, and governance.",
       "capabilities": [
         "Autonomous Goal Execution",
@@ -64,7 +66,9 @@
       "slug": "agentic-ai-led-application-modernization",
       "url": "/services/agentic-ai-led-application-modernization",
       "name": "Agentic AI-led Application Modernization",
+      "title": "Agentic AI-led Application Modernization | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "Modernize legacy apps at machine speed with agentic AI — automated refactoring, intelligent migration, and continuous governance without disrupting operations.",
       "capabilities": [
         "Application Modernization",
@@ -146,7 +150,9 @@
       "slug": "ai-cognitive-computing",
       "url": "/services/ai-cognitive-computing",
       "name": "AI & Cognitive Computing",
+      "title": "AI & Cognitive Computing — Vision, NLP & Speech | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "Enterprise cognitive computing: computer vision, document and language intelligence, speech, multimodal and edge AI — systems that read what your people read.",
       "capabilities": [
         "Machine Learning Engineering",
@@ -200,7 +206,9 @@
       "slug": "data-science-ai",
       "url": "/services/data-science-ai",
       "name": "Data Science & AI",
+      "title": "Data Science & AI — Predictive Modeling & ML | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "Data science with AI: predictive modeling, statistical analysis, feature engineering, and model deployment — turn data into business decisions.",
       "capabilities": [
         "Data Engineering & Modern Data Platforms",
@@ -255,7 +263,9 @@
       "slug": "genai-business-services",
       "url": "/services/genai-business-services",
       "name": "GenAI Business Services",
+      "title": "Generative AI Services — RAG, Fine-Tuning & LLMs | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "Enterprise generative AI: retrieval-augmented generation over your own documents, guardrails, evaluation and fine-tuning — answers that cite their source.",
       "capabilities": [
         "GenAI Strategy & Transformation",
@@ -319,7 +329,9 @@
       "slug": "mlops",
       "url": "/services/mlops",
       "name": "MLOps",
+      "title": "MLOps — Cognition | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "Production-grade MLOps — model versioning, automated pipelines, continuous training, monitoring, and feature stores for the full ML lifecycle.",
       "capabilities": [
         "AI Strategy & MLOps Advisory",
@@ -376,7 +388,9 @@
       "slug": "ai-governance",
       "url": "/services/ai-governance",
       "name": "AI Governance",
+      "title": "AI Governance — EU AI Act & NIST AI RMF | Kangqore",
       "department": "Shield",
+      "departmentSlug": "shield",
       "description": "Enterprise AI governance: risk classification against the EU AI Act, NIST AI RMF controls, model registry, explainability, bias testing and audit trails.",
       "capabilities": [
         "Managing AI & GenAI Solution Quality",
@@ -429,7 +443,9 @@
       "slug": "analytics",
       "url": "/services/analytics",
       "name": "Analytics",
+      "title": "Analytics — Forecasting & Decision Intelligence | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "Analytics that changes a decision: one agreed definition, lineage back to source, and forecasting, prescriptive and decision intelligence on top of it.",
       "capabilities": [
         "Descriptive & Diagnostic Analytics",
@@ -486,7 +502,9 @@
       "slug": "big-data",
       "url": "/services/big-data",
       "name": "Big Data",
+      "title": "Big Data — Lakehouse, Streaming & Data Platforms | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "Big data platform engineering: ingestion, lakehouse storage, distributed processing and streaming, built to a cost per terabyte you can predict.",
       "capabilities": [
         "Big Data Strategy & Advisory",
@@ -543,7 +561,9 @@
       "slug": "digital-process-automation",
       "url": "/services/digital-process-automation",
       "name": "Digital Process Automation (DPA)",
+      "title": "Digital Process Automation (DPA) — Cognition | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "Digital process automation — process discovery, workflow automation, integration, monitoring, and continuous optimization for operational efficiency.",
       "capabilities": [
         "Process Digitization & Digital Experience",
@@ -600,7 +620,9 @@
       "slug": "robotic-process-automation",
       "url": "/services/robotic-process-automation",
       "name": "Robotic Process Automation (RPA)",
+      "title": "Robotic Process Automation (RPA) — Cognition | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "Enterprise RPA for systems with no API — bot engineering, attended and unattended automation, selector resilience, and estate rationalization.",
       "capabilities": [
         "Automation Feasibility & Bot Design",
@@ -665,7 +687,9 @@
       "slug": "business-process-management",
       "url": "/services/business-process-management",
       "name": "Business Process Management",
+      "title": "Business Process Management — Cognition | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "Enterprise BPM — process modeling, workflow automation, process orchestration, business rules, and analytics for end-to-end process excellence.",
       "capabilities": [
         "Process Advisory & Process Intelligence",
@@ -722,7 +746,9 @@
       "slug": "intelligent-automation",
       "url": "/services/intelligent-automation",
       "name": "Intelligent Automation",
+      "title": "Intelligent Automation — RPA, IDP & Orchestration | Kangqore",
       "department": "Cognition",
+      "departmentSlug": "cognition",
       "description": "AI-powered automation — AI decision automation, NLP integration, document intelligence, cognitive automation, and process orchestration combined.",
       "capabilities": [
         "Automation Strategy & Advisory",
@@ -779,7 +805,9 @@
       "slug": "managed-cloud-services",
       "url": "/services/managed-cloud-services",
       "name": "Managed Cloud Services",
+      "title": "Managed Cloud Services — Foundry | Kangqore",
       "department": "Foundry",
+      "departmentSlug": "foundry",
       "description": "End-to-end managed cloud — 24/7 monitoring, cost optimization, security management, performance tuning, and compliance support across hyperscalers.",
       "capabilities": [],
       "faqs": [],
@@ -815,7 +843,9 @@
       "slug": "aws",
       "url": "/services/aws",
       "name": "AWS",
+      "title": "AWS Data and AI Services and Capabilities | Kangqore",
       "department": "Foundry",
+      "departmentSlug": "foundry",
       "description": "Customer analytics, big data platform engineering and applied AI on AWS, built on a landing zone that is governed before the first workload arrives.",
       "capabilities": [
         "Cognitive Customer Analytics",
@@ -868,7 +898,9 @@
       "slug": "microsoft-services",
       "url": "/services/microsoft-services",
       "name": "Microsoft Services",
+      "title": "Microsoft Azure, Dynamics 365 and Power Platform | Kangqore",
       "department": "Foundry",
+      "departmentSlug": "foundry",
       "description": "Microsoft engineering across Azure, Dynamics 365, Power Platform and Sentinel: application modernization, business applications, data and security operations.",
       "capabilities": [
         "Application Modernization",
@@ -925,34 +957,61 @@
       "slug": "google-cloud-services",
       "url": "/services/google-cloud-services",
       "name": "Google Cloud Services",
+      "title": "Google Cloud Services and Capabilities | Kangqore",
       "department": "Foundry",
-      "description": "Google Cloud Platform expertise — GCP architecture, BigQuery analytics, AI/ML on GCP, Kubernetes (GKE), and data solutions.",
-      "capabilities": [],
-      "faqs": [],
+      "departmentSlug": "foundry",
+      "description": "Infrastructure, application modernization, data and AI, security and Workspace on Google Cloud, sequenced around whatever drove your decision.",
+      "capabilities": [
+        "Infrastructure modernization",
+        "Data and AI services",
+        "Application modernization",
+        "Industry solutions",
+        "Workspace services on Google Cloud",
+        "Security services on Google Cloud",
+        "Cloud migration"
+      ],
+      "faqs": [
+        {
+          "q": "We chose Google Cloud for BigQuery. Where does the rest of the estate go?",
+          "a": "Wherever serves the reason you chose it, which usually means less movement than a migration program assumes and more attention to who can reach the thing you bought. When a specific capability drives the decision, the failure we see is not a bad migration. It is a good migration of everything, after which the capability is still only used by the team that asked for it, because the landing zone made reaching it a project each time. So the foundation gets designed around access to that capability first. Which projects can query it, under what governance, with cost attributed to whoever runs the query. Then workloads move in the order that increases who can use it, rather than in the order that is easiest to schedule. Some of the estate should not move at all, and saying so early is worth more than a wave plan that quietly assumes everything does."
+        },
+        {
+          "q": "Lift and shift, or modernize first?",
+          "a": "Per workload, decided on what it costs to run afterward rather than what it costs to move. A program that picks one answer for the whole estate has replaced evidence with preference. Lift and shift is right more often than modernization vendors suggest. If an application is stable, peripheral and nobody intends to change it, refactoring spends money on code that will never be touched again. Move it, right size it, leave it alone. Modernization earns its place where the application is genuinely central, will be invested in for years, and has a shape that cloud economics punish. A monolith that scales only vertically is the clearest case, because in cloud you pay for that shape monthly. Most estates end up mixed. What matters is that the split was decided per application during assessment rather than inherited from whichever approach the program was sold on."
+        },
+        {
+          "q": "What does GKE Enterprise actually buy us over plain GKE?",
+          "a": "Fleet level management, policy and service mesh across many clusters. If you run a handful of clusters in one organization, standard GKE is very likely enough. The case for the enterprise tier is scale and heterogeneity: dozens of clusters, several teams who each want autonomy, workloads that have to run outside Google Cloud as well, and a need to apply configuration and policy once rather than per cluster. That is a real problem and it is expensive to solve by hand. It is not a substitute for deciding whether you need Kubernetes at all. A service that fits Cloud Run does not become better by joining a fleet, and clusters that exist because a platform team wanted them will cost more than the workloads justify. We would size this after the workload assessment rather than before it. The cluster count that a real estate needs is usually smaller than the one it currently has."
+        }
+      ],
       "method": [
         {
-          "rule": "Container & GKE Fleet",
-          "detail": "Fully managed Kubernetes clusters with automated node provisioning, scaling, and security hardening."
+          "rule": "Landing Zone & Platform Foundation",
+          "detail": "Organization structure, identity, network and policy provisioned before workloads arrive, and inventory held in one place afterward."
         },
         {
-          "rule": "Enterprise Data Warehouse",
-          "detail": "Serverless petabyte-scale data warehousing, cross-cloud querying, and real-time streaming analytics."
+          "rule": "Data Platform & Applied AI",
+          "detail": "Storage, compute and models sitting beside each other, so analytics and AI are not separated from the data by an egress charge."
         },
         {
-          "rule": "Vertex AI & Machine Learning",
-          "detail": "End-to-end ML model training, custom embedding vector search, and managed LLM inference."
+          "rule": "Containers & API Platform",
+          "detail": "Cloud native where the application genuinely calls for it, with the API contracts that outlive the services behind them governed deliberately."
         },
         {
-          "rule": "Global Network & Edge Fabric",
-          "detail": "Anycast global frontend network, Layer 7 DDoS mitigation, and private VPC peering."
+          "rule": "Industry Solution Engineering",
+          "detail": "The sector specific services built on the same platform, so an industry solution is an application of the estate rather than an island beside it."
         },
         {
-          "rule": "Event Streaming & Integration",
-          "detail": "Global message ingestion with millisecond delivery, exactly-once processing, and schema validation."
+          "rule": "Workspace & Collaboration Engineering",
+          "detail": "Collaboration moved with history, retention obligations and identity intact, and the automation layer treated as part of the platform."
         },
         {
-          "rule": "Observability & Cloud Security",
-          "detail": "Unified log explorer, distributed trace profiling, and automated container vulnerability alerts."
+          "rule": "Security & Zero Trust",
+          "detail": "Posture measured continuously, access decided by identity and device rather than network position, and detection across the whole estate."
+        },
+        {
+          "rule": "Migration Engineering",
+          "detail": "Waves sequenced by dependency, each workload on the route the assessment chose, with replication running while the source stays live."
         }
       ],
       "dataHandling": []
@@ -961,34 +1020,54 @@
       "slug": "cloud-computing",
       "url": "/services/cloud-computing",
       "name": "Cloud Computing",
+      "title": "Cloud Computing Services and Capabilities | Kangqore",
       "department": "Foundry",
-      "description": "Multi-cloud and hybrid cloud strategy — cloud strategy, multi-cloud management, hybrid solutions, cloud native development, and FinOps.",
-      "capabilities": [],
-      "faqs": [],
+      "departmentSlug": "foundry",
+      "description": "Cloud advisory, migration, managed operations and the optimization stage most programs skip, run as one cycle rather than a migration with an end date.",
+      "capabilities": [
+        "Cloud Advisory & Assessment",
+        "Cloud Build, Deploy & Integrate",
+        "Cloud Managed Services",
+        "Cloud Optimization"
+      ],
+      "faqs": [
+        {
+          "q": "Our cloud bill went up after migrating. What went wrong?",
+          "a": "Usually nothing went wrong during the migration. What went wrong is that the migration was the whole program, and the stage that collects the saving never got funded. Workloads are sized to survive the cutover, which means generously. Licenses come across unchanged because renegotiating them was out of scope. Everything migrates, including the applications that should have been retired, because retiring things is a conversation with a business owner and moving them is not. None of that is a mistake. It is what a program optimized for a date will rationally do. The result is an estate shaped by the move rather than by steady running, and a business case whose savings are still available but unclaimed. The work to collect them is real and it needs an owner. So the honest answer is that the bill going up is the expected outcome of a three stage program, and the fix is the fourth stage rather than a tool."
+        },
+        {
+          "q": "Should everything move to cloud?",
+          "a": "No, and a portfolio analysis that concludes everything should move has usually not been done properly. There are workloads where the economics genuinely do not work: steady predictable load with no elasticity to exploit, licensing that prices punitively off-premises, a latency or data residency constraint that a region cannot satisfy. Moving those is a cost increase dressed as modernization. There are also applications that should be retired rather than migrated, and they are the cheapest win in any assessment. Every estate carries some, and they survive migrations because nobody wants the conversation about switching them off. We would rather hand you a list that includes leave alone and retire alongside move, because an assessment where every answer is move is a sales document rather than an analysis."
+        },
+        {
+          "q": "How do you decide rehost against re-architect?",
+          "a": "By what the workload will cost you after it arrives, not by what it costs to move it. Rehosting is faster and cheaper on the day. It also carries the workload forward exactly as it is, including whatever made it expensive, and in cloud some of those things cost more than they did on hardware you had already bought. A monolith that scales only vertically is one of them. Re-architecting is the right call where the application is genuinely central, will be invested in for years, and has a shape that cloud economics punish. It is the wrong call where the application is stable, peripheral and nobody intends to change it, which describes more of most estates than teams expect. The decision is per workload and it belongs in the assessment. A program that picks one strategy for the whole estate has made the decision by policy rather than by evidence."
+        }
+      ],
       "method": [
         {
-          "rule": "Multi-Cloud Control Plane",
-          "detail": "Declarative API-driven infrastructure composition across disparate cloud providers."
+          "rule": "Assessment & Portfolio Analysis",
+          "detail": "What is running, what it depends on, what it actually consumes, and what each workload would cost in its target shape."
         },
         {
-          "rule": "Universal Compute Runtime",
-          "detail": "Immutable container operating systems and multi-cluster Kubernetes federation."
+          "rule": "Migration & Integration Engineering",
+          "detail": "Workloads moved by the route each one warrants, and the connections between what moved and what stayed rebuilt deliberately."
         },
         {
-          "rule": "Global Network & Traffic Mesh",
-          "detail": "Software-defined hybrid WAN interconnects and encrypted inter-cluster transit routes."
+          "rule": "Landing Zone & Control Plane",
+          "detail": "Account structure, identity and guardrails provisioned before workloads arrive, and inventory held in one place afterward."
         },
         {
-          "rule": "Distributed Storage & Data Mesh",
-          "detail": "S3-compatible object layers, cross-region asynchronous replication, and disaster recovery."
+          "rule": "Operations & Service Management",
+          "detail": "Monitoring, incident response and a governed self service catalog, with routine operational work executed by the platform."
         },
         {
-          "rule": "Unified FinOps & Allocation",
-          "detail": "Normalized cloud spend analytics, unit cost attribution, and multi-cloud spot arbitrage."
+          "rule": "FinOps & Capacity Optimization",
+          "detail": "Spend attributed to the team that can change it, with rationalization findings written as funded work rather than as a report."
         },
         {
-          "rule": "Zero-Trust Multi-Cloud Security",
-          "detail": "Agentless cloud security posture management, secret distribution, and runtime kernel defense."
+          "rule": "Security & Compliance Posture",
+          "detail": "Posture measured continuously across the estate, with policy evaluated before a change lands rather than after an audit finds it."
         }
       ],
       "dataHandling": []
@@ -997,7 +1076,9 @@
       "slug": "embedded-design-systems",
       "url": "/services/embedded-design-systems",
       "name": "Embedded Design Systems & IT/OT",
+      "title": "Embedded Design Systems & IT/OT — Foundry | Kangqore",
       "department": "Foundry",
+      "departmentSlug": "foundry",
       "description": "Embedded systems and IT/OT convergence — firmware development, IT/OT integration, IoT connectivity, and edge computing for industrial use.",
       "capabilities": [],
       "faqs": [],
@@ -1033,7 +1114,9 @@
       "slug": "engineering-foundry",
       "url": "/services/engineering-foundry",
       "name": "Engineering Foundry",
+      "title": "Engineering Foundry — Foundry | Kangqore",
       "department": "Foundry",
+      "departmentSlug": "foundry",
       "description": "Engineering Foundry™ — rapid prototyping, innovation sprints, technical POCs, experimentation, and technology scouting with embedded engineering pods.",
       "capabilities": [],
       "faqs": [],
@@ -1069,7 +1152,9 @@
       "slug": "engineering-rd-services",
       "url": "/services/engineering-rd-services",
       "name": "Engineering R&D Services",
+      "title": "Engineering R&D Services for Connected Products | Kangqore",
       "department": "Foundry",
+      "departmentSlug": "foundry",
       "description": "Product engineering research and development across automotive, communications, networking, storage and consumer electronics, from concept to certification.",
       "capabilities": [
         "Automotive",
@@ -1122,34 +1207,55 @@
       "slug": "product-digital-engineering",
       "url": "/services/product-digital-engineering",
       "name": "Product Digital Engineering Services",
+      "title": "Product and Digital Engineering Services | Kangqore",
       "department": "Foundry",
-      "description": "Digital engineering for connected products — product digitization, connected products, digital twins, smart features, and data integration.",
-      "capabilities": [],
-      "faqs": [],
+      "departmentSlug": "foundry",
+      "description": "Platform, quality, device, experience and acceleration engineering run as one engagement, so product programs stop losing time at the handoffs.",
+      "capabilities": [
+        "Platform Engineering",
+        "Quality Engineering",
+        "Device Engineering",
+        "Experience Engineering",
+        "Technology & Innovation Acceleration"
+      ],
+      "faqs": [
+        {
+          "q": "We have an idea and a deadline. What happens first?",
+          "a": "We work out which assumption the product actually rests on, because that is what the first build should test and it is rarely the thing the roadmap starts with. Most product ideas contain several bets at once: that the problem is real, that this is the shape people want, that they will pay, that it can be built economically. A plan that treats them as one bet tests none of them, and the most expensive outcome is a beautifully built product for a problem nobody had. So the first stage separates them and asks which one, if wrong, makes everything else irrelevant. Usually that is answerable with a prototype rather than a product, and in weeks rather than quarters. The output is a written position on what you should build first and what it will prove. It is often smaller than people expect and more uncomfortable, because it makes the riskiest assumption explicit while it is still cheap to be wrong about."
+        },
+        {
+          "q": "Do we need a separate QA team?",
+          "a": "You need a quality practice. Whether it is a separate team depends on how much of it can run without a person, and in most products that is more than teams assume. The failing pattern is a team at the end of the pipeline whose job is to find what the previous stage missed. That role is genuinely hard, thankless, and the bottleneck grows with the product. It also arrives too late to change anything structural. What works better is automation inside the pipeline owned by the people writing the code, with specialists doing the work automation is bad at: exploratory testing, performance characterization, security, accessibility, and deciding what is worth testing at all. So the honest answer is that the headcount often stays similar and the work changes completely. If your test suite only runs before a release, that is the thing to fix first."
+        },
+        {
+          "q": "Our product has hardware in it. How much does that change?",
+          "a": "It changes the cost of being wrong, which changes the sequence rather than the method. Software mistakes are expensive. Hardware mistakes are expensive and slow, because a respin is measured in weeks of fabrication before anyone can even confirm the fix. That asymmetry means decisions that could be deferred in a pure software product have to be made earlier, and verified on real silicon rather than in a model. The seam that causes the most trouble is the contract between firmware and platform. Two teams, two schedules, and an interface that each assumed the other would define. We would want that written and versioned before either side starts. Regulatory work belongs early too. Pre-compliance scanning while the layout can change turns a submission into a confirmation rather than a discovery."
+        }
+      ],
       "method": [
         {
-          "rule": "Product Discovery & Experimentation",
-          "detail": "A/B testing experimentation engines, cohort tracking, and progressive feature rollout gates."
+          "rule": "Platform & Cloud Native Engineering",
+          "detail": "The platform a product runs on, with the contracts between its parts agreed as artifacts rather than settled in conversation."
         },
         {
-          "rule": "Frontend & Mobile Engineering",
-          "detail": "Responsive web apps, 60fps native iOS/Android experiences, and accessible UI components."
+          "rule": "Quality & Test Automation",
+          "detail": "Tests that run against the same pipeline that builds the product, on real devices rather than the emulators that forgive."
         },
         {
-          "rule": "API & Business Logic Mesh",
-          "detail": "Federated schema composition, real-time WebSocket subscriptions, and business rules."
+          "rule": "Hardware & Embedded Engineering",
+          "detail": "Boards, enclosures, firmware and custom logic developed against the silicon that will ship rather than a model of it."
         },
         {
-          "rule": "Search & Recommendation Engines",
-          "detail": "Typo-tolerant instant search, semantic vector retrieval, and personalized user rankings."
+          "rule": "Design & Experience Engineering",
+          "detail": "One component library rather than a specification, so a design reaches engineering as something that already runs."
         },
         {
-          "rule": "Customer Identity & Multi-Tenancy",
-          "detail": "SAML/OIDC enterprise Single Sign-On, SCIM directory provisioning, and tenant isolation."
+          "rule": "Prototyping & Product Acceleration",
+          "detail": "Getting something real in front of users quickly, without the prototype quietly becoming the production system."
         },
         {
-          "rule": "Product Observability & Feedback",
-          "detail": "Real-user monitoring (RUM), session replay diagnostics, and crash attribution analytics."
+          "rule": "Product Telemetry & Feedback",
+          "detail": "Evidence from real use returned to the people who can act on it, rather than to a dashboard somebody remembers to open."
         }
       ],
       "dataHandling": []
@@ -1158,34 +1264,59 @@
       "slug": "devops-as-a-service",
       "url": "/services/devops-as-a-service",
       "name": "DevOps as a Service (DaaS)",
+      "title": "DevOps as a Service Solutions and Capabilities | Kangqore",
       "department": "Foundry",
-      "description": "Managed DevOps — CI/CD pipelines, infrastructure as code, container orchestration, monitoring, and SRE practices for faster, reliable delivery.",
-      "capabilities": [],
-      "faqs": [],
+      "departmentSlug": "foundry",
+      "description": "Advisory, immutable infrastructure, CI/CD pipelines, canary and blue green delivery and observability, engineered for stability, resilience and scale.",
+      "capabilities": [
+        "DevOps Advisory",
+        "Immutable Infrastructure and GitOps",
+        "CI/CD Pipeline Development",
+        "Canary/Blue-Green Deployment Strategies",
+        "System State Visualization, Reports & Dashboards"
+      ],
+      "faqs": [
+        {
+          "q": "How do you achieve DevOps stability for us?",
+          "a": "Three ways, and they run in order of how much they are worth. Reduce the outages and degraded experiences in the first place, which is mostly a matter of immutable environments, gates that a bad change cannot pass, and rollout that limits who meets a defect. Detect incidents as they happen and mitigate in real time to keep customer impact small. The measure worth watching is whether you or your customer notices first. If it is routinely your customer, the monitoring is the defect rather than the system. And predict where failure is likely before it arrives, then build the defense. Saturation trends, dependency fragility and the services with no owner are all visible in advance, and a catastrophic failure is usually the third warning nobody actioned. The honest limit is that none of this makes an outage impossible. It makes the common ones rarer, the rest shorter, and the worst ones survivable, which is a different and more achievable goal than the one most reliability programs set for themselves."
+        },
+        {
+          "q": "How do you improve resilience?",
+          "a": "By making recovery a rehearsed procedure rather than an act of improvisation under pressure. A predictable incident playbook comes first: who declares, who communicates, who has authority to roll back without asking. Those questions are answered badly at three in the morning and well on a Tuesday. Circuit breakers stop a failure spreading. Without them a slow dependency becomes a queue, the queue becomes exhausted threads, and one degraded service takes the platform with it. Fail fast, degrade deliberately, and decide in advance what the product does without that dependency. The third part is a run operation that has moved past baseline processes and metrics to a customer centric view. A platform can be green on every internal indicator while a segment of customers cannot complete the one journey that matters. So the measures that count are journey based rather than component based. If checkout works and search does not, the platform is not healthy, whatever the service dashboards say about it."
+        },
+        {
+          "q": "How do you make it scale?",
+          "a": "By finding the ceiling before production does, then removing the manual step between demand and capacity. Performance is predicted ahead of deployment rather than discovered after it. Load modeled on real traffic shapes, not an average, because the shape is what breaks things and the average is what gets tested. Responsiveness to traffic fluctuation is then automated. Scaling that needs a person is scaling that arrives late, and arriving late is the same as not scaling at all for the customers already waiting. And monitoring and alerting carry enough intelligence to connect the dots across dependent services. A single service reporting healthy tells you very little when the thing that is actually saturated is three hops away and shared. The ceiling is almost never the service everyone is watching. It is a connection pool, a rate limit on a third party, or a database nobody thought of as a bottleneck because it was fine at half the load."
+        }
+      ],
       "method": [
         {
-          "rule": "Infrastructure as Code (IaC)",
-          "detail": "Modular cloud infrastructure provisioning with state locking, cost estimation, and compliance checks."
+          "rule": "Delivery Assessment & Advisory",
+          "detail": "What your delivery costs today, which tools earn their place, and who owns a service once it is in production."
         },
         {
-          "rule": "CI/CD Automation Pipelines",
-          "detail": "Multi-stage build pipelines, parallel unit/integration testing, and Docker image builds."
+          "rule": "Immutable Infrastructure & GitOps",
+          "detail": "Images built once and never modified, environments declared rather than configured, and drift corrected automatically."
         },
         {
-          "rule": "GitOps & Continuous Deployment",
-          "detail": "Automated synchronization of Git repository states to production clusters with drift remediation."
+          "rule": "CI/CD Pipeline Engineering",
+          "detail": "One path from commit to production, with the quality and security gates inside it rather than before the release."
         },
         {
-          "rule": "Secrets & Configuration Mesh",
-          "detail": "Dynamic secret rotation, encrypted secret injection, and centralized configuration key-values."
+          "rule": "Progressive Delivery",
+          "detail": "Staged rollout with promotion gates, so a release advances on evidence and reverses on a signal."
         },
         {
-          "rule": "Container Security & Scanning",
-          "detail": "Vulnerability scanning in container images, SBOM generation, and cryptographic image signing."
+          "rule": "Observability & Reporting",
+          "detail": "The three signals correlated, alerting tied to customer impact, and delivery metrics reported together rather than selectively."
         },
         {
-          "rule": "SRE & Incident Auto-Remediation",
-          "detail": "SLO/SLA error budget tracking, automated pod health remediation, and on-call escalation."
+          "rule": "Secrets & Configuration",
+          "detail": "Credentials issued rather than stored, and configuration kept out of the artifact so promotion does not mean rebuilding."
+        },
+        {
+          "rule": "Supply Chain Security",
+          "detail": "What is in the artifact, where it came from, and a gate that refuses anything that cannot answer both."
         }
       ],
       "dataHandling": []
@@ -1194,7 +1325,9 @@
       "slug": "managed-infrastructure-services",
       "url": "/services/managed-infrastructure-services",
       "name": "Managed Infrastructure Services",
+      "title": "Managed Infrastructure Services — Foundry | Kangqore",
       "department": "Foundry",
+      "departmentSlug": "foundry",
       "description": "End-to-end managed infrastructure — 24/7 monitoring, incident management, capacity planning, performance optimization, and automation.",
       "capabilities": [],
       "faqs": [],
@@ -1230,7 +1363,9 @@
       "slug": "infrastructure-modernization",
       "url": "/services/infrastructure-modernization",
       "name": "Infrastructure Modernization",
+      "title": "Infrastructure Modernization and Cloud Migration | Kangqore",
       "department": "Foundry",
+      "departmentSlug": "foundry",
       "description": "Build, migrate and modernize infrastructure across hybrid cloud, enterprise networks, workplace, security and asset management, without moving everything.",
       "capabilities": [
         "Hybrid Cloud",
@@ -1285,34 +1420,55 @@
       "slug": "managed-services",
       "url": "/services/managed-services",
       "name": "Managed Services",
+      "title": "Enterprise Managed Services and Capabilities | Kangqore",
       "department": "Foundry",
-      "description": "Full suite of managed IT services — service desk, application management, infrastructure management, security services, and cloud management.",
-      "capabilities": [],
-      "faqs": [],
+      "departmentSlug": "foundry",
+      "description": "Data and AI, capability centers, applications, infrastructure and security, run as a service so the estate gets smaller rather than merely staying up.",
+      "capabilities": [
+        "Managed Data, AI and Automation",
+        "Global Capability Centers",
+        "Application Managed Services",
+        "Infrastructure Managed Services",
+        "Cybersecurity Managed Services"
+      ],
+      "faqs": [
+        {
+          "q": "How do we stop a managed service freezing our estate?",
+          "a": "By paying for improvement explicitly, because a contract that only pays for availability will rationally deliver only availability. The standard arrangement measures tickets closed inside a window and uptime held. Both are worth measuring and neither rewards anyone for making the estate smaller. A provider that automates a recurring incident away has reduced its own billable volume, so unless the agreement accounts for that, nobody does it twice. What changes it is naming improvement as a deliverable with capacity attached: a funded share of effort spent on the things generating tickets, chosen from the ticket data rather than from preference, reported alongside the availability numbers. The measure worth watching is not tickets closed. It is tickets that stopped arriving. Ask any prospective provider what they removed for their last client rather than what they maintained. The answer is usually revealing, because most cannot name anything: the contract never asked them to."
+        },
+        {
+          "q": "Can you take over from our current provider?",
+          "a": "Yes, and the transition is the part that decides whether the arrangement works. Most run engagements that fail, failed here. The risk is never the tooling. It is knowledge: the undocumented workaround, the system whose owner left, the process that works because one person remembers the exception. A transition that moves tickets without moving that context has moved the problem and added a handover to it. So we would want overlap with the outgoing party, waves rather than a single date, and reverse shadowing where our people run the work while theirs are still reachable. That costs more up front and it is cheaper than the alternative. We would also expect to find things nobody knew were running. Every estate has them, and discovery is where they surface rather than during your first incident. The honest timeline is longer than most proposals suggest. A transition rushed to hit a contract start date produces months of instability afterward, and that instability is invariably read as the new provider being worse than the old one."
+        },
+        {
+          "q": "What happens to our existing team?",
+          "a": "The work changes shape rather than disappearing, and programs that assume otherwise end up dependent on whoever ran the transition. Routine operational work shrinks. What grows is anything to do with vendor management, architecture, cost and the decisions about what should exist at all. Your people hold the context that makes those decisions well, and that context is the expensive part to replace. What goes badly is a service arriving that nobody internally understands. The runbooks exist, the reports arrive, and the organization has quietly lost the ability to judge whether any of it is good. We would rather your team keeps the judgment and we take the volume. If you cannot challenge our reporting after a year, something was designed wrong."
+        }
+      ],
       "method": [
         {
-          "rule": "Omnichannel Service Desk (L1/L2)",
-          "detail": "24/7 global support desk, AI-assisted ticket categorization, and automated user self-service."
+          "rule": "Data & AI Operations",
+          "detail": "Pipelines, quality, lineage and models run as an operated service rather than as a project that finished."
         },
         {
-          "rule": "Advanced Engineering Support (L3/L4)",
-          "detail": "Deep architectural troubleshooting, code bug fixing, database index tuning, and kernel debugging."
+          "rule": "Capability Center Operations",
+          "detail": "The operating model, governance and skills pathway that decide whether a center grows into ownership or stays at execution."
         },
         {
-          "rule": "Proactive ITOM & Observability",
-          "detail": "Automated anomaly detection, predictive outage warning, and event storm suppression."
+          "rule": "Application Operations",
+          "detail": "Support, enhancement and retirement run together, so the estate shrinks while it is being kept running."
         },
         {
-          "rule": "Patch Management & Hardening",
-          "detail": "Monthly vulnerability patching, endpoint hardening, and zero-day emergency remediation."
+          "rule": "Infrastructure Operations",
+          "detail": "Monitoring, patching, capacity and cost run as one service across hybrid and cloud rather than as two teams."
         },
         {
-          "rule": "Asset & Configuration Governance",
-          "detail": "Continuous tracking of enterprise software licenses, server warranties, and asset depreciation."
+          "rule": "Security Operations",
+          "detail": "Detection, response, vulnerability and identity operations against one correlated view of the estate."
         },
         {
-          "rule": "SLA & Business Executive Reporting",
-          "detail": "Real-time visibility into mean time to resolution (MTTR), SLA compliance, and user satisfaction."
+          "rule": "Service Management & Reporting",
+          "detail": "One front door, one configuration record and one report, whether you take one of these services or all five."
         }
       ],
       "dataHandling": []
@@ -1321,7 +1477,9 @@
       "slug": "support-maintenance",
       "url": "/services/support-maintenance",
       "name": "Support And Maintenance",
+      "title": "Support & Maintenance — Foundry | Kangqore",
       "department": "Foundry",
+      "departmentSlug": "foundry",
       "description": "Ongoing support and maintenance — helpdesk support, application support, system maintenance, patch management, and SLA management.",
       "capabilities": [],
       "faqs": [],
@@ -1357,7 +1515,9 @@
       "slug": "software-development",
       "url": "/services/software-development",
       "name": "Software Development",
+      "title": "Software Development Services and Capabilities | Kangqore",
       "department": "Foundry",
+      "departmentSlug": "foundry",
       "description": "Custom software development with security, identity, access and compliance designed into the lifecycle rather than added before the first audit.",
       "capabilities": [
         "Software lifecycle",
@@ -1412,7 +1572,9 @@
       "slug": "api-microservices-engineering",
       "url": "/services/api-microservices-engineering",
       "name": "API & Microservices Engineering",
+      "title": "API & Microservices Engineering — Foundry | Kangqore",
       "department": "Foundry",
+      "departmentSlug": "foundry",
       "description": "API-first and microservices — API design, microservices architecture, API gateway, service mesh, and API management for scalable applications.",
       "capabilities": [
         "API Speed Layer",
@@ -1470,34 +1632,64 @@
       "slug": "internet-of-things",
       "url": "/services/internet-of-things",
       "name": "Internet Of Things (IoT)",
+      "title": "Internet of Things Services and Capabilities | Kangqore",
       "department": "Foundry",
-      "description": "End-to-end IoT — IoT architecture, device connectivity, IoT analytics, platform integration, and security for connected device ecosystems.",
-      "capabilities": [],
-      "faqs": [],
+      "departmentSlug": "foundry",
+      "description": "Consulting, connected devices, IoT platforms, applications, integration, testing and managed fleet operations, decided before the board is cut.",
+      "capabilities": [
+        "Consulting and Solution Development",
+        "Intelligent Platforms",
+        "Connected Device",
+        "Vertical Applications",
+        "End to End System Integration",
+        "Testing",
+        "Managed Services and Support",
+        "Platform Engineering",
+        "DevOps and Test Automation",
+        "Solution Engineering"
+      ],
+      "faqs": [
+        {
+          "q": "What should an IoT program actually deliver?",
+          "a": "Six things, and a program that cannot say which of them it exists for usually delivers none of them. Connect and scale with efficiency. Analyze and act on new data. Integrate and transform the business processes the devices serve. Improve decision making with augmented intelligence rather than with more dashboards. Design, develop, integrate, deploy and manage the whole process end to end. And integrate the result with the enterprise architecture you already run rather than beside it. That span is deliberate, from integrating the right sensors and deriving the insight through to choosing the platform that fits. The value is rarely in any one step, which is why programs that buy the steps separately spend their time at the seams between them. Getting there means understanding where value is actually created and then systematically addressing the challenges underneath it, which is the unglamorous half of the work. Done properly the result is business value you can point at, better efficiency, and a lower operations and maintenance cost across the fleet lifetime."
+        },
+        {
+          "q": "We have an idea for a connected product. What happens first?",
+          "a": "We write down the problem the devices are meant to solve, and the constraints that will decide the architecture, because in connected products those constraints are unusually unforgiving. Power budget, connectivity, physical environment, certification region and expected service life each eliminate options, and they eliminate them before any preference applies. A device that must run five years on a battery is a different product from one with mains power, and that is an architecture decision rather than a feature. So the first stage produces a problem statement and a blueprint you can argue with. It usually names fewer options than people expect, because the constraints have already removed most of them. What it avoids is the common failure: choosing a platform first and discovering in month nine that the hardware it assumed cannot meet the power budget."
+        },
+        {
+          "q": "Should we build custom hardware or use something off the shelf?",
+          "a": "Off the shelf unless you can name what it cannot do, because custom hardware carries a cost most business cases underestimate by an order of magnitude. A custom board means design, prototype, certification, a supply chain, and a support horizon measured in years. Each respin is weeks of fabrication before anyone can confirm the fix. Against that, an existing module that is ninety per cent right is usually the better trade. Custom earns its place where form factor, power, cost at volume or a function genuinely unavailable off the shelf decides it. At volume the unit economics can flip decisively, and that is a real reason rather than a preference. We would rather run that comparison properly than assume either answer. It is a few weeks of work and it changes the program. The question that settles it fastest is volume. Below a few thousand units the engineering rarely amortizes; well above that, the per unit saving usually pays for the whole design effort inside the first production run."
+        }
+      ],
       "method": [
         {
-          "rule": "Device Provisioning & Identity",
-          "detail": "Zero-touch secure bootstrapping, unique device certificate generation, and cryptographic authentication."
+          "rule": "Consulting & Solution Blueprint",
+          "detail": "The problem stated, the process modeled, and a blueprint you can challenge before anything reaches hardware."
         },
         {
-          "rule": "High-Throughput Ingestion Gateway",
-          "detail": "MQTT / CoAP / HTTPS protocol ingestion handling millions of concurrent persistent connections."
+          "rule": "IoT Platform Engineering",
+          "detail": "Ingestion, storage, tenancy and update for a fleet that will outgrow whatever it was sized for."
         },
         {
-          "rule": "Edge Processing & Local Analytics",
-          "detail": "Local machine learning inference, sensor data filtering, and autonomous edge control loops."
+          "rule": "Device & Hardware Engineering",
+          "detail": "Board, enclosure and firmware developed together and verified on the silicon that will actually ship."
         },
         {
-          "rule": "Time-Series Telemetry Storage",
-          "detail": "Sub-second ingestion of sensor time-series metrics with automated compression and downsampling."
+          "rule": "Application Engineering",
+          "detail": "The applications your operators and customers touch, on the devices they already carry."
         },
         {
-          "rule": "Firmware OTA Fleet Updates",
-          "detail": "Staged phased firmware rollouts, automated health canary checks, and failure rollback."
+          "rule": "Integration Engineering",
+          "detail": "Device events reaching CRM, ERP, billing and mapping, so a reading becomes an action somebody takes."
         },
         {
-          "rule": "Digital Twins & Business Integration",
-          "detail": "Real-time physical asset twin representation, spatial sensor mapping, and predictive maintenance alerts."
+          "rule": "Test Engineering & Automation",
+          "detail": "Lab, field, platform and application testing, automated far enough that a release can be trusted."
+        },
+        {
+          "rule": "Managed Operations",
+          "detail": "Support tiers, hosting, remote management and an operations center that sees the device and the network at once."
         }
       ],
       "dataHandling": []
@@ -1506,7 +1698,9 @@
       "slug": "application-modernization",
       "url": "/services/application-modernization",
       "name": "Application Modernization",
+      "title": "Application Modernization — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "Modernize legacy applications — legacy assessment, re-platforming, re-architecting, containerization, and API enablement. The Modernization Playbook™.",
       "capabilities": [],
       "faqs": [],
@@ -1542,7 +1736,9 @@
       "slug": "digital-transformation",
       "url": "/services/digital-transformation",
       "name": "Digital Transformation",
+      "title": "Digital Transformation — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "End-to-end digital transformation — digital strategy, operating model design, technology enablement, change management, and value realization.",
       "capabilities": [],
       "faqs": [],
@@ -1578,7 +1774,9 @@
       "slug": "legacy-modernization",
       "url": "/services/legacy-modernization",
       "name": "Legacy Modernization",
+      "title": "Legacy Modernization — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "Modernize aging systems — assessment, migration planning, data migration, testing, and cutover management. Risk-managed, fixed-bid waves.",
       "capabilities": [],
       "faqs": [],
@@ -1614,7 +1812,9 @@
       "slug": "technology-modernization",
       "url": "/services/technology-modernization",
       "name": "Technology Modernization",
+      "title": "Technology Modernization — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "Modernize your technology stack — technology assessment, roadmap development, implementation, integration, and optimization.",
       "capabilities": [],
       "faqs": [],
@@ -1650,7 +1850,9 @@
       "slug": "technology-transformation",
       "url": "/services/technology-transformation",
       "name": "Technology Transformation",
+      "title": "Technology Transformation — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "Fundamental technology change — vision and strategy, architecture design, transformation execution, change enablement, and value measurement.",
       "capabilities": [],
       "faqs": [],
@@ -1686,7 +1888,9 @@
       "slug": "digital-business-transformation",
       "url": "/services/digital-business-transformation",
       "name": "Digital Business Transformation",
+      "title": "Digital Business Transformation — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "Reimagine business models — business model innovation, digital products, customer experience, operational excellence, and data monetization.",
       "capabilities": [],
       "faqs": [],
@@ -1722,7 +1926,9 @@
       "slug": "technology-consulting",
       "url": "/services/technology-consulting",
       "name": "Technology Consulting",
+      "title": "Technology Consulting — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "Expert technology consulting — technology strategy, architecture advisory, vendor selection, technology roadmaps, and IT governance.",
       "capabilities": [],
       "faqs": [],
@@ -1758,7 +1964,9 @@
       "slug": "strategy-consulting",
       "url": "/services/strategy-consulting",
       "name": "Strategy Consulting",
+      "title": "Strategy Consulting — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "Business and technology strategy — business strategy, digital strategy, market analysis, competitive positioning, and growth strategy.",
       "capabilities": [],
       "faqs": [],
@@ -1794,7 +2002,9 @@
       "slug": "discover-frame-workshops",
       "url": "/services/discover-frame-workshops",
       "name": "Discover & Frame Workshops",
+      "title": "Discover & Frame Workshops — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "Structured workshops — design thinking, problem framing, ideation, solution design, and roadmap development. The diagnostic entry-point.",
       "capabilities": [],
       "faqs": [],
@@ -1830,7 +2040,9 @@
       "slug": "mvp-acceleration",
       "url": "/services/mvp-acceleration",
       "name": "MVP Acceleration",
+      "title": "MVP Acceleration — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "Rapid MVP build and validation — rapid prototyping, agile sprints, user validation, iterative development, and launch support.",
       "capabilities": [],
       "faqs": [],
@@ -1866,7 +2078,9 @@
       "slug": "product-strategy-experience-design",
       "url": "/services/product-strategy-experience-design",
       "name": "Product Strategy & Experience Design",
+      "title": "Product Strategy & Experience Design — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "Product strategy and UX/UI — product vision, user research, UX/UI design, design systems, and usability testing for exceptional product experiences.",
       "capabilities": [],
       "faqs": [],
@@ -1902,7 +2116,9 @@
       "slug": "blockchain",
       "url": "/services/blockchain",
       "name": "Blockchain",
+      "title": "Blockchain — Reimagine | Kangqore",
       "department": "Reimagine",
+      "departmentSlug": "reimagine",
       "description": "Blockchain solutions — blockchain strategy, smart contracts, private networks, DeFi, and supply chain transparency. Built for enterprise rigor.",
       "capabilities": [],
       "faqs": [],
@@ -1938,7 +2154,9 @@
       "slug": "it-security-services",
       "url": "/services/it-security-services",
       "name": "IT Security Services",
+      "title": "Cybersecurity & IT Security Services — Shield | Kangqore",
       "department": "Shield",
+      "departmentSlug": "shield",
       "description": "Enterprise cybersecurity — Zero Trust architecture, cloud and application security, managed detection and response, and compliance evidence you can prove.",
       "capabilities": [
         "Cyber Risk, Strategy & Security Architecture",
@@ -2012,7 +2230,9 @@
       "slug": "finance-risk-management",
       "url": "/services/finance-risk-management",
       "name": "Finance & Risk Management",
+      "title": "Finance & Risk Management — Shield | Kangqore",
       "department": "Shield",
+      "departmentSlug": "shield",
       "description": "Finance transformation and risk — risk assessment, compliance, financial planning, and audit support. Under Shield™ Trust & Governance Framework.",
       "capabilities": [
         "Finance Strategy & Operating Model",
@@ -2078,7 +2298,9 @@
       "slug": "quality-engineering-assurance",
       "url": "/services/quality-engineering-assurance",
       "name": "Quality Engineering & Assurance",
+      "title": "Quality Engineering & Test Automation Services | Kangqore",
       "department": "Shield",
+      "departmentSlug": "shield",
       "description": "Enterprise quality engineering: test strategy, automation, flake reduction, performance engineering, test data, environments and release gates you can defend.",
       "capabilities": [
         "Quality Engineering Strategy & Transformation",
@@ -2164,7 +2386,9 @@
       "slug": "operation-technology",
       "url": "/services/operation-technology",
       "name": "Operation Technology (OT)",
+      "title": "Operational Technology (OT) Services — Shield | Kangqore",
       "department": "Shield",
+      "departmentSlug": "shield",
       "description": "OT asset visibility, ICS and SCADA engineering, IT/OT convergence, industrial data and predictive maintenance for industrial and utility operations.",
       "capabilities": [
         "OT Asset Visibility, Discovery & Digital Foundation",
@@ -2233,7 +2457,9 @@
       "slug": "enterprise-integration-platform",
       "url": "/services/enterprise-integration-platform",
       "name": "Enterprise Integration Platform",
+      "title": "Enterprise Integration Platform — Platforms | Kangqore",
       "department": "Platforms",
+      "departmentSlug": "platforms",
       "description": "Enterprise integration architecture and engineering — APIs, events, messaging, B2B and EDI, hybrid cloud and iPaaS, modernization and governed operations.",
       "capabilities": [
         "Gen AI-Powered Platform Consulting",
@@ -2292,7 +2518,9 @@
       "slug": "pimcore",
       "url": "/services/pimcore",
       "name": "Pimcore",
+      "title": "Pimcore — Platforms | Kangqore",
       "department": "Platforms",
+      "departmentSlug": "platforms",
       "description": "Pimcore PIM/DAM — PIM implementation, DAM setup, data modeling, integration, and custom development for product information and digital assets.",
       "capabilities": [],
       "faqs": [],
@@ -2328,7 +2556,9 @@
       "slug": "salesforce",
       "url": "/services/salesforce",
       "name": "Salesforce",
+      "title": "Salesforce Consulting & Implementation Services | Kangqore",
       "department": "Platforms",
+      "departmentSlug": "platforms",
       "description": "Salesforce consulting: org health assessment, implementation, integration and data migration, Data Cloud and Agentforce, plus managed operations.",
       "capabilities": [
         "Advisory & Org Assessment",
@@ -2383,7 +2613,9 @@
       "slug": "servicenow",
       "url": "/services/servicenow",
       "name": "ServiceNow",
+      "title": "ServiceNow Implementation & Managed Services | Kangqore",
       "department": "Platforms",
+      "departmentSlug": "platforms",
       "description": "ServiceNow consulting and implementation: ITSM, ITOM and CMDB, asset management, SecOps, HR and customer workflows, App Engine, upgrades and operations.",
       "capabilities": [
         "ServiceNow Advisory & Platform Strategy",
@@ -2470,7 +2702,9 @@
       "slug": "global-capability-centers",
       "url": "/services/global-capability-centers",
       "name": "Global Capability Centers (GCC)",
+      "title": "Global Capability Center (GCC) Services | Kangqore",
       "department": "Platforms",
+      "departmentSlug": "platforms",
       "description": "Global capability center services: zero-capex launch, talent pods, managed operations, and the full lifecycle from build and scale to carve-out and exit.",
       "capabilities": [
         "Zero-Capex Launch",
@@ -2502,7 +2736,9 @@
       "slug": "talent-organization",
       "url": "/services/talent-organization",
       "name": "Talent & Organization",
+      "title": "Talent & Organization Design Consulting | Kangqore",
       "department": "Platforms",
+      "departmentSlug": "platforms",
       "description": "Talent and organization consulting: workforce strategy, operating model and decision rights, skills architecture, people intelligence and HR transformation.",
       "capabilities": [
         "Talent Strategy & Strategic Workforce Planning",
@@ -2562,7 +2798,9 @@
       "slug": "supply-chain",
       "url": "/services/supply-chain",
       "name": "Supply Chain",
+      "title": "Supply Chain Consulting & Planning | Kangqore",
       "department": "Platforms",
+      "departmentSlug": "platforms",
       "description": "Supply chain consulting: business case, planning platform selection, demand and supply planning implementation, execution systems and managed operations.",
       "capabilities": [
         "Strategy & Business Case",
@@ -2619,7 +2857,9 @@
       "slug": "unified-services-management",
       "url": "/services/unified-services-management",
       "name": "Unified Services Management (USM)",
+      "title": "Unified Services Management (USM) — Platforms | Kangqore",
       "department": "Platforms",
+      "departmentSlug": "platforms",
       "description": "Unified service management — service strategy, process design, tool implementation, governance, and continuous improvement for consistent delivery.",
       "capabilities": [
         "Consulting & Advisory Services",
@@ -2672,7 +2912,9 @@
       "slug": "cdp-strategy",
       "url": "/services/cdp-strategy",
       "name": "Customer Data Strategy",
+      "title": "Customer Data Strategy — Growth | Kangqore",
       "department": "Growth",
+      "departmentSlug": "growth",
       "description": "First-party customer data strategy — unified profiles, real-time segmentation, privacy & compliance, and cross-channel activation. KVIS™.",
       "capabilities": [],
       "faqs": [],
@@ -2708,7 +2950,9 @@
       "slug": "marketing-ai-readiness",
       "url": "/services/marketing-ai-readiness",
       "name": "Marketing AI Readiness",
+      "title": "Marketing AI Readiness — Growth | Kangqore",
       "department": "Growth",
+      "departmentSlug": "growth",
       "description": "GenAI for marketing — creative ops audit, GenAI roadmap, content personalization at scale, workflow automation, and AI-driven asset generation.",
       "capabilities": [],
       "faqs": [],
@@ -2744,7 +2988,9 @@
       "slug": "social-media-management",
       "url": "/services/social-media-management",
       "name": "Social Media Management",
+      "title": "Social Media Management — Growth | Kangqore",
       "department": "Growth",
+      "departmentSlug": "growth",
       "description": "Social media strategy and management — strategy development, content creation, community management, and analytics across all platforms.",
       "capabilities": [],
       "faqs": [],
@@ -2780,7 +3026,9 @@
       "slug": "performance-marketing",
       "url": "/services/performance-marketing",
       "name": "Performance Marketing",
+      "title": "Performance Marketing — Growth | Kangqore",
       "department": "Growth",
+      "departmentSlug": "growth",
       "description": "Data-driven performance marketing — PPC, social ads, retargeting, conversion optimization, and attribution for measurable pipeline.",
       "capabilities": [],
       "faqs": [],
@@ -2816,7 +3064,9 @@
       "slug": "seo-organic-growth-strategy",
       "url": "/services/seo-organic-growth-strategy",
       "name": "SEO & Organic Growth Strategy",
+      "title": "SEO & Organic Growth Strategy — Growth | Kangqore",
       "department": "Growth",
+      "departmentSlug": "growth",
       "description": "Technical SEO and organic growth — technical SEO, content clustering, off-page footprint, and Core Web Vitals for sustained search visibility.",
       "capabilities": [],
       "faqs": [],
@@ -2852,7 +3102,9 @@
       "slug": "growth-funnels-conversion-engineering",
       "url": "/services/growth-funnels-conversion-engineering",
       "name": "Growth Funnels & Conversion Engineering",
+      "title": "Growth Funnels & Conversion Engineering — Growth | Kangqore",
       "department": "Growth",
+      "departmentSlug": "growth",
       "description": "Engineered growth funnels — funnel design, A/B testing, conversion optimization, growth hacking, and funnel analytics for maximum revenue.",
       "capabilities": [],
       "faqs": [],
@@ -2888,7 +3140,9 @@
       "slug": "conversion-rate-optimization",
       "url": "/services/conversion-rate-optimization",
       "name": "Conversion Rate Optimization (CRO)",
+      "title": "Conversion Rate Optimization (CRO) — Growth | Kangqore",
       "department": "Growth",
+      "departmentSlug": "growth",
       "description": "Maximum yield from existing traffic — A/B testing, behavior analytics, heuristic analysis, and friction audits. Pipeline you can attribute.",
       "capabilities": [],
       "faqs": [],
@@ -2924,7 +3178,9 @@
       "slug": "campaign-planning",
       "url": "/services/campaign-planning",
       "name": "Campaign Planning",
+      "title": "Campaign Planning — Growth | Kangqore",
       "department": "Growth",
+      "departmentSlug": "growth",
       "description": "Strategic campaign planning — campaign strategy, channel planning, creative development, execution, and continuous optimization.",
       "capabilities": [],
       "faqs": [],

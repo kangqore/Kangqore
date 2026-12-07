@@ -152,9 +152,15 @@ function buildGraph({ svc, deptName, deptSlug, url, title, description }) {
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
+// The page's <title>. One rule for the snapshot and for serviceIndex.json, so
+// the VIS blueprint mirrors exactly what a crawler reads.
+function serviceTitle(svc, seo) {
+  return seo?.title || `${svc.name} | Kangqore`;
+}
+
 function buildHtml({ slug, svc, seo, deptName, deptSlug, servicesData }) {
   const url = `${BASE_URL}/services/${slug}`;
-  const title = seo?.title || `${svc.name} | Kangqore`;
+  const title = serviceTitle(svc, seo);
   const description = seo?.description || svc.shortDescription || svc.fullDescription || '';
   const heroH1 = (svc.heroTitle || svc.name).replace(/\n/g, ' ');
   const ogImage = `${BASE_URL}/og/default.png`;
@@ -647,45 +653,64 @@ for (const slug of slugs) {
   });
 }
 
+// Rich service index for llms.txt and the VIS seed. Like the sitemap, the LLM
+// index was driven solely by a CMS table that is empty in practice, so its
+// "## Pages" section shipped blank — telling AI engines the site has no pages.
+const indexPath = path.join(repoRoot, 'shared', 'serviceIndex.json');
+const index = {
+  generatedAt: new Date().toISOString(),
+  baseUrl: BASE_URL,
+  services: slugs.map((slug) => {
+    const svc = servicesData[slug];
+    return {
+      slug,
+      url: `/services/${slug}`,
+      name: svc.name,
+      title: serviceTitle(svc, serviceSEO[slug]),
+      department: deptNames[svc.departmentSlug] || svc.departmentSlug,
+      departmentSlug: svc.departmentSlug,
+      description: (serviceSEO[slug]?.description || svc.shortDescription || '').trim(),
+      capabilities: (svc.capabilityAreas || []).map((a) => a.title),
+      // Deliberately `customFAQs` and not the resolver used for the page's
+      // FAQPage markup. On-page markup should describe what a visitor sees,
+      // so a generic FAQ still gets marked up. llms.txt is a curated index —
+      // emitting the same six generic questions under 58 services would fill
+      // it with duplicates and bury the services that have real answers.
+      faqs: (svc.customFAQs || []).slice(0, 3).map((f) => ({ q: f.q, a: faqPlainText(f.a) })),
+      method: (svc.hideToolsStack ? [] : (svc.toolsStack?.items || [])).map((i) => ({ rule: i.title, detail: i.desc })),
+      dataHandling: (svc.dataBoundary?.blocks || []).map((b) => ({ topic: b.label, detail: b.body })),
+    };
+  }),
+};
+
+// generatedAt changes on every run, so drift-checking compares the rest.
+function withoutGeneratedAt(m) {
+  const { generatedAt: _ignored, ...rest } = m;
+  return JSON.stringify(rest);
+}
+
 if (process.argv.includes('--check')) {
+  const drift = [];
   const drifted = files.filter((f) => !fs.existsSync(f.file) || fs.readFileSync(f.file, 'utf8') !== f.html);
-  if (drifted.length) {
-    console.error(`DRIFT: ${drifted.length} prerender snapshot(s) stale. Run \`node scripts/generate-prerender.mjs\`.`);
+  if (drifted.length) drift.push(`${drifted.length} prerender snapshot(s) stale.`);
+  // The backend reads this index (llms.txt, the VIS seed); the snapshots alone
+  // never covered it, so it could go stale with this check still green.
+  if (!fs.existsSync(indexPath)) {
+    drift.push(`${path.relative(repoRoot, indexPath)} is missing.`);
+  } else if (withoutGeneratedAt(JSON.parse(fs.readFileSync(indexPath, 'utf8'))) !== withoutGeneratedAt(index)) {
+    drift.push(`${path.relative(repoRoot, indexPath)} is stale.`);
+  }
+  if (drift.length) {
+    for (const d of drift) console.error(`DRIFT: ${d}`);
+    console.error('       Run `node scripts/generate-prerender.mjs`.');
     process.exit(1);
   }
-  console.log(`no drift — ${files.length} prerender snapshots verified`);
+  console.log(`no drift — ${files.length} prerender snapshots and ${path.relative(repoRoot, indexPath)} verified`);
 } else {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   for (const f of files) fs.writeFileSync(f.file, f.html);
   console.log(`wrote ${files.length} prerender snapshots to ${path.relative(repoRoot, OUT_DIR)}`);
 
-  // Rich service index for llms.txt. Like the sitemap, the LLM index was driven
-  // solely by a CMS table that is empty in practice, so its "## Pages" section
-  // shipped blank — telling AI engines the site has no pages.
-  const indexPath = path.join(repoRoot, 'shared', 'serviceIndex.json');
-  const index = {
-    generatedAt: new Date().toISOString(),
-    baseUrl: BASE_URL,
-    services: slugs.map((slug) => {
-      const svc = servicesData[slug];
-      return {
-        slug,
-        url: `/services/${slug}`,
-        name: svc.name,
-        department: deptNames[svc.departmentSlug] || svc.departmentSlug,
-        description: (serviceSEO[slug]?.description || svc.shortDescription || '').trim(),
-        capabilities: (svc.capabilityAreas || []).map((a) => a.title),
-        // Deliberately `customFAQs` and not the resolver used for the page's
-        // FAQPage markup. On-page markup should describe what a visitor sees,
-        // so a generic FAQ still gets marked up. llms.txt is a curated index —
-        // emitting the same six generic questions under 58 services would fill
-        // it with duplicates and bury the services that have real answers.
-        faqs: (svc.customFAQs || []).slice(0, 3).map((f) => ({ q: f.q, a: faqPlainText(f.a) })),
-        method: (svc.hideToolsStack ? [] : (svc.toolsStack?.items || [])).map((i) => ({ rule: i.title, detail: i.desc })),
-        dataHandling: (svc.dataBoundary?.blocks || []).map((b) => ({ topic: b.label, detail: b.body })),
-      };
-    }),
-  };
   fs.mkdirSync(path.dirname(indexPath), { recursive: true });
   fs.writeFileSync(indexPath, `${JSON.stringify(index, null, 2)}\n`);
   console.log(`wrote ${path.relative(repoRoot, indexPath)} (${index.services.length} services)`);
