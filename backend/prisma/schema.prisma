@@ -2540,11 +2540,17 @@ model KangqoreVisOutcome {
   measuredAt   DateTime
   capturedAt   DateTime @default(now())
   raw          Json?
+  /// What the value measures: a page path, or "*" for the whole site.
+  subject      String?
+  /// Set by adapters that re-read the same data (Search Console re-reads a
+  /// rolling window), so a re-sync updates the row instead of adding one.
+  dedupeKey    String?  @unique
 
   dataSource KangqoreVisDataSource @relation(fields: [dataSourceId], references: [id], onDelete: Cascade)
 
   @@index([blueprintId])
   @@index([metric, measuredAt])
+  @@index([subject, metric, measuredAt])
   @@map("kangqore_vis_outcomes")
 }
 
