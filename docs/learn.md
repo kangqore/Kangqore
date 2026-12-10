@@ -39,6 +39,26 @@ breakage · **P2** = real cost in time or trust · **P3** = friction / tidy-up.
 
 <!-- Append entries below this line, newest first. -->
 
+## 2026-12-11 — A test baseline taken with Postgres stopped passed for the suite's normal state  (P3)
+
+**Context:** comparing the backend Jest run at the end of the VIS restore with the
+baseline taken at the start.
+**What happened:** the baseline (8 of 21 suites and 6 tests failing) ran while the
+`kangqore-postgres` container was stopped. It was kept as "the suite's known
+failures", and `docs/DEFERRED.md` blamed the host for having no `localhost:5432`.
+The final run, with Postgres up, failed 4 suites and 2 tests: four of the "known
+failures" had been the stopped database. Fewer failures read as an improvement
+until the cause was traced. `/health` answered 200 throughout.
+**Why:** the baseline recorded counts but not the state of the services the tests
+depend on, and `/health` does not check the database, so nothing flagged it.
+**Learning:** a baseline is comparable only with its environment written next to
+it (`docker ps`). Explain any difference before calling a run clean, including
+fewer failures.
+**System change:** the DEFERRED entry was corrected before the PR. Memory
+`local-dev-tooling-notes` lists the known failures with Postgres up (4 suites, 2
+tests) and down (8, 6); `project-dev-env` says to check `docker ps` first because
+`/health` answers 200 with the database down.
+
 ## 2026-12-11 — Every dashboard panel said "nothing yet"; every one was a 401  (P2)
 
 **Context:** moving the Kangqore VIS dashboard (`/admin/kangqore-vis/*`, 12
