@@ -30,9 +30,6 @@ const ResetPassword  = React.lazy(() => import('../pages/ResetPassword'));
 const ChangePassword = React.lazy(() => import('../pages/ChangePassword'));
 const SSOCallbackPage = React.lazy(() => import('../os/pages/auth/SSOCallbackPage').then(m => ({ default: m.SSOCallbackPage })));
 
-// KangqoreVis — Visibility Intelligence admin pages (separate product, not in dashboard-os)
-import { kangqoreVisAdminRoutes } from '../kangqore-vis';
-
 export const authRoutes = [
 
   // ── Auth pages ────────────────────────────────────────────────────────────
@@ -73,8 +70,8 @@ export const authRoutes = [
   // Legacy /admin/dashboard path
   <Route key="admin-dashboard-old" path="/admin/dashboard" element={<DashboardRedirect />} />,
 
-  // KangqoreVis — still served from this frontend (separate product)
-  ...kangqoreVisAdminRoutes,
+  // The KangqoreVis admin pages moved into the OS; /admin/kangqore-vis/* is
+  // redirected by legacyRedirectRoutes (shared/legacyRedirects.json).
 ];
 
 export default authRoutes;

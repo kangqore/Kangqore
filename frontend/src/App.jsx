@@ -106,7 +106,6 @@ import { usePresenceHeartbeat } from './hooks/usePresenceHeartbeat';
 import { useProactiveEQORE } from './hooks/useProactiveEQORE';
 import GlobalScrollAnimations from './components/GlobalScrollAnimations';
 import WebVitalsReporter from './kangqore-vis/components/WebVitalsReporter';
-import { kangqoreVisAdminRoutes } from './kangqore-vis';
 
 // OS (dashboard) — core shell & home directly imported for zero cold-start delay
 import { ProtectedRoute as OSProtectedRoute } from './os/components/auth/ProtectedRoute';
@@ -429,9 +428,6 @@ function AppContent() {
                 {serviceRoutes}
 
                 {/* Admin routes retired 2026-06-18: handled by top-level legacyRedirectRoutes → OS */}
-
-                {/* Kangqore Vis Admin Routes */}
-                {kangqoreVisAdminRoutes}
 
                 {/* Catch-all: resolve a KIMMP generated page, else NotFound. */}
                 <Route path="*" element={<DynamicKangqorePage />} />
