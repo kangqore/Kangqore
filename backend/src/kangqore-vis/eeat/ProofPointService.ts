@@ -5,11 +5,12 @@ export interface ProofPoint {
   description?: string;
 }
 
+// The paths the site serves (frontend/src/routes/publicRoutes.jsx).
 const PROOF_POINTS: ProofPoint[] = [
-  { kind: 'policy', title: 'Privacy Policy', url: '/privacy-policy' },
-  { kind: 'policy', title: 'Terms & Conditions', url: '/terms-and-conditions' },
-  { kind: 'policy', title: 'Cookie Policy', url: '/cookie-policy' },
-  { kind: 'policy', title: 'Accessibility Statement', url: '/accessibility-statement' },
+  { kind: 'policy', title: 'Privacy Policy', url: '/privacy' },
+  { kind: 'policy', title: 'Terms & Conditions', url: '/terms' },
+  { kind: 'policy', title: 'Cookie Policy', url: '/cookies' },
+  { kind: 'policy', title: 'Accessibility Statement', url: '/accessibility' },
 ];
 
 export class ProofPointService {

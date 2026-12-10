@@ -9,6 +9,7 @@ import {
   Clock, BarChart3, Shield, LayoutGrid, Radio,
 } from 'lucide-react'
 import { DataFabricTab } from './DataFabricTab'
+import { VisSection } from './vis'
 import { cn } from '@design-system/cn'
 import { api } from '@lib/api'
 import { AnimatePresence, motion } from 'framer-motion'
@@ -653,7 +654,11 @@ function VisTab() {
 
   const snapshotMutation = useMutation({
     mutationFn: () => api.post('/admin/kangqore-vis/kpi/snapshot'),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['vis-kpi-overview', 'vis-snapshots'] }),
+    // Two keys, two calls: one key of both names matches neither query.
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['vis-kpi-overview'] })
+      qc.invalidateQueries({ queryKey: ['vis-snapshots'] })
+    },
   })
 
   const kpis: any[]         = kpiData?.kpis       ?? []
@@ -1504,6 +1509,7 @@ export function SystemsModule() {
       ['eqore-leads-list'], ['eqore-leads-full'], ['eqore-opps'], ['eqore-tasks'],
       ['alis-overview'], ['alis-alerts'], ['alis-gaps'], ['alis-recs'], ['alis-revenue'], ['alis-services'], ['alis-intent'],
       ['vis-kpi-overview'], ['vis-gov-mode'], ['vis-audit-log'], ['vis-snapshots'],
+      ['vis'], // every VIS detail page (vis/visApi.ts visKey)
     ]
     keys.forEach(k => qc.invalidateQueries({ queryKey: k }))
     setLastRefreshed(new Date())
@@ -1571,7 +1577,7 @@ export function SystemsModule() {
           <Route path="eqore"         element={<EqoreTab />} />
           <Route path="lead-intel"    element={<LeadIntelTab />} />
           <Route path="alis"          element={<AlisTab />} />
-          <Route path="vis"           element={<VisTab />} />
+          <Route path="vis/*"         element={<VisSection summary={<VisTab />} />} />
           <Route path="kimmp"         element={<KimmpTab />} />
           <Route path="data-fabric"   element={<DataFabricTab />} />
           <Route path="infra"         element={<InfraTab />} />

@@ -37,7 +37,8 @@
     "audit:page-quality": "node scripts/audit-page-quality.mjs",
     "audit:page-quality:all": "node scripts/audit-page-quality.mjs --all",
     "audit:ontology-writes": "node scripts/audit-ontology-write-path.mjs",
-    "audit:hathaway-manifest": "node scripts/audit-hathaway-manifest.mjs"
+    "audit:hathaway-manifest": "node scripts/audit-hathaway-manifest.mjs",
+    "audit:site-paths": "node scripts/audit-site-paths.mjs"
   },
   "devDependencies": {
     "sharp": "^0.35.4"

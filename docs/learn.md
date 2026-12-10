@@ -39,6 +39,122 @@ breakage · **P2** = real cost in time or trust · **P3** = friction / tidy-up.
 
 <!-- Append entries below this line, newest first. -->
 
+## 2026-12-11 — A test baseline taken with Postgres stopped passed for the suite's normal state  (P3)
+
+**Context:** comparing the backend Jest run at the end of the VIS restore with the
+baseline taken at the start.
+**What happened:** the baseline (8 of 21 suites and 6 tests failing) ran while the
+`kangqore-postgres` container was stopped. It was kept as "the suite's known
+failures", and `docs/DEFERRED.md` blamed the host for having no `localhost:5432`.
+The final run, with Postgres up, failed 4 suites and 2 tests: four of the "known
+failures" had been the stopped database. Fewer failures read as an improvement
+until the cause was traced. `/health` answered 200 throughout.
+**Why:** the baseline recorded counts but not the state of the services the tests
+depend on, and `/health` does not check the database, so nothing flagged it.
+**Learning:** a baseline is comparable only with its environment written next to
+it (`docker ps`). Explain any difference before calling a run clean, including
+fewer failures.
+**System change:** the DEFERRED entry was corrected before the PR. Memory
+`local-dev-tooling-notes` lists the known failures with Postgres up (4 suites, 2
+tests) and down (8, 6); `project-dev-env` says to check `docker ps` first because
+`/health` answers 200 with the database down.
+
+## 2026-12-11 — Every dashboard panel said "nothing yet"; every one was a 401  (P2)
+
+**Context:** moving the Kangqore VIS dashboard (`/admin/kangqore-vis/*`, 12
+pages) into the OS.
+**What happened:** the pages called the API with `fetch(..., {credentials:
+'include'})`. The backend's `requireAuth` reads only `Authorization: Bearer`,
+so every request got a 401, on every panel, since the pages were written. Each
+page turned a non-2xx answer into an empty list (`r.ok ? r.json() : {items:
+[]}`), so the dashboard showed twelve tidy "No data yet" states and nobody
+could tell it was dead. A live probe with a Bearer token found all 14
+endpoints returning real data.
+**Why:** the error handling chose the friendliest outcome instead of the true
+one, and nothing tested the page against the real auth.
+**Learning:** a failed request must look different from an empty result. Any
+`ok ? data : []` is a bug that hides every outage behind an empty state.
+**System change:** the VIS pages render through `Loadable`
+(`frontend/src/os/features/systems/vis/VisShell.tsx`): loading, error (with
+the server's message and a retry) or data, never error-as-empty.
+`frontend/e2e/vis-dashboard.spec.ts` checks the Bearer header on every VIS
+request and that a 500 shows as an error. The header check was mutation-tested
+by putting the old fetch-with-cookies call back: it failed, naming all 18
+requests.
+
+## 2026-12-11 — `prisma migrate diff` proposed three changes; one was ours  (P3)
+
+**Context:** adding two columns to `kangqore_vis_outcomes`.
+**What happened:** the diff from the live database to the schema also proposed
+dropping `ontology_objects_props_gin_idx` (a raw-SQL index the schema cannot
+express) and swapping `vertical_editions.aegisProfile` for `hanumanasProfile`.
+The second is real drift from the AEGIS→HANUMANAS rename: the schema field has
+no `@map`, so every read of it fails. Memory recorded that rename as "DB
+re-verified clean".
+**Why:** `migrate diff` reports every difference, not the one you made, and a
+"verified" note records the day it was written, not today.
+**Learning:** read every line of a generated migration and keep only your
+statements; treat other lines as findings, not noise.
+**System change:** the migration was hand-trimmed and says why
+(`20261211000000_vis_outcome_subject_dedupe`); the drift is in
+`docs/DEFERRED.md`; the rename memory now names it.
+
+## 2026-12-07 — Hand-copied mirrors drifted into plausible, wrong data  (P2)
+
+**Context:** restoring Kangqore VIS, which needs one blueprint per site page.
+**What happened:** three hand-maintained copies of the site's page list had
+each drifted. The VIS seed held 32 rows on a retired taxonomy (15 departments
+at `/department/<old-slug>`, wrong industry slugs, no service pages). The
+sitemap's `STATIC_URLS` listed the four legal pages at paths the app does not
+serve, so they had 404'd in the sitemap for about seven months.
+`shared/serviceIndex.json` listed 6 of 62 services, and the approved plan's own
+counts (90 service FAQs; real: 108) were drawn from it.
+**Why:** each copy was written once from the source and never compared again.
+`check:prerender` checked the page snapshots but not the index written by the
+same script.
+**Learning:** generate every mirror from the canonical manifest, and make a
+generator's `--check` cover every file it writes. Check a plan's numbers
+against the source before building to them.
+**System change:** the VIS seed is generated from `shared/siteRoutes.json` and
+`shared/serviceIndex.json` and refuses to run when they disagree;
+`npm run audit:site-paths` fails when a manifest route matches no
+`<Route path>`; `check:prerender` and `sitemap:check` cover
+`serviceIndex.json` and `siteRoutes.json`.
+
+## 2026-12-07 — Telemetry mounted at the app root measured every surface  (P2)
+
+**Context:** the Core Web Vitals data behind VIS's Performance page.
+**What happened:** `WebVitalsReporter` and four visitor-tracking hooks ran in
+the app root, so they fired on OS pages too: 14,094 of 37,210 page-speed
+samples (38%) were `/kangqore-view/*`. CLS and INP were filed under whatever
+path was current when they reported, not the page that loaded.
+**Why:** "the website" and "the OS" are one React app, and the telemetry was
+mounted at the level where that distinction does not exist.
+**Learning:** scope telemetry by the landing path, decided at mount, and file
+every metric under it. Enforce the boundary at ingest as well.
+**System change:** one deny-list in `frontend/src/lib/sitePaths.js` and
+`backend/src/kangqore-vis/core/sitePaths.ts`, kept equal by
+`npm run audit:site-paths`; the ingest rejects OS paths and invalid metrics;
+`frontend/e2e/telemetry-boundary.spec.ts` checks both sides.
+
+## 2026-12-07 — Missing inputs degraded silently, three times  (P2)
+
+**Context:** running the VIS seed inside the backend container.
+**What happened:** neither the image nor the compose mounts had `shared/` or
+`backend/knowledge-base/`. The sitemap, `llms.txt` and soft-404 detection fell
+back without a word, and the KB FAQ import found nothing. Separately, the
+`js-yaml ^4` override had broken `gray-matter` (it calls the removed
+`safeLoad`), so the KB import could not have run even with the files present.
+**Why:** every fallback chose to carry on quietly, so a missing input looked
+like an empty one.
+**Learning:** a file a container reads must be in the image and the mounts,
+and a fallback for a missing input must log loudly. A package override needs a
+smoke test of everything that depends on the overridden package.
+**System change:** `COPY shared` and `COPY backend/knowledge-base` in
+`backend/Dockerfile`, the two mounts in `docker-compose.yml`; the seeder
+refuses to seed when the manifests are missing; `FaqBank` no longer uses
+`gray-matter`.
+
 ## 2026-08-31 — Service probes proved nothing about the screens  (P1)
 
 **Context:** rebuilding the Work OS on the ontology, then adding dashboards.

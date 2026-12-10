@@ -67,6 +67,14 @@ services:
       SENDGRID_FROM_EMAIL: ${SENDGRID_FROM_EMAIL:-noreply@kangqore.com}
       DEPLOY_WEBHOOK_URL: ${DEPLOY_WEBHOOK_URL:-}
       PAGERDUTY_ROUTING_KEY: ${PAGERDUTY_ROUTING_KEY:-}
+      # KangqoreVis seeds itself from shared/ at boot when a site page has no
+      # blueprint yet. Set false to stop that; `npm run kangqore-vis:seed` still works.
+      KANGQORE_VIS_BOOT_SEED: ${KANGQORE_VIS_BOOT_SEED:-true}
+      # Google Search Console for KangqoreVis. Inactive until all three are set;
+      # go-live checklist in docs/DEFERRED.md.
+      GSC_SERVICE_ACCOUNT_EMAIL: ${GSC_SERVICE_ACCOUNT_EMAIL:-}
+      GSC_PRIVATE_KEY: ${GSC_PRIVATE_KEY:-}
+      GSC_SITE_URL: ${GSC_SITE_URL:-}
     ports:
       - "5050:3000"
     depends_on:
@@ -92,6 +100,12 @@ services:
       - ./backend/uploads:/app/backend/uploads
       - ./backend/src:/app/backend/src
       - ./backend/prisma:/app/backend/prisma
+      # Canonical site manifests. /sitemap.xml, /llms.txt, soft-404 detection and
+      # the VIS seeder all read them from /app/shared; without this mount they
+      # silently degrade (a 1-URL sitemap, no services in llms.txt).
+      - ./shared:/app/shared:ro
+      # Knowledge-base markdown; the VIS FAQ import reads knowledge-base/04-faqs.md.
+      - ./backend/knowledge-base:/app/backend/knowledge-base:ro
       - ./frontend:/app/frontend
       - ./backend/tsconfig.json:/app/backend/tsconfig.json
       - ./backend/package.json:/app/backend/package.json

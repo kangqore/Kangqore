@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { isPublicWebsitePath } from '../lib/sitePaths'
 
 const SESSION_KEY      = 'kq_eqore_proactive_shown'
 const SCROLL_THRESHOLD = 0.35
@@ -16,9 +17,10 @@ function alreadyShown() {
   return sessionStorage.getItem(SESSION_KEY) === '1'
 }
 
+// The current page only, not the landing page: a session that starts in the
+// OS and then opens the website still gets the proactive prompt there.
 function isPublicRoute() {
-  const p = window.location.pathname
-  return !p.startsWith('/kangqore-view') && !p.startsWith('/dashboard')
+  return isPublicWebsitePath(window.location.pathname)
 }
 
 export function useProactiveEQORE() {

@@ -9,6 +9,7 @@ import { FaqBank } from '../ai-answerability/FaqBank';
 import { KpiSnapshotService } from '../kpi/KpiSnapshotService';
 import { BrokenLinkAuditor } from '../technical-seo/BrokenLinkAuditor';
 import { BacklinkService } from '../authority/BacklinkService';
+import { OutcomeSyncService } from '../data-sources/OutcomeSyncService';
 
 export interface KangqoreVisJobDescriptor {
   id: string;
@@ -49,8 +50,15 @@ const JOBS: KangqoreVisJobDescriptor[] = [
   {
     id: 'faq-sync-from-concierge',
     cron: '0 4 * * *',
-    description: 'Sync FAQs from concierge KB',
-    task: () => FaqBank.importFromKB(),
+    description: 'Sync FAQs from the knowledge base and the service pages',
+    task: () => FaqBank.importAll(),
+  },
+  {
+    // Before kpi-snapshot, so each day's snapshot holds that day's sync.
+    id: 'outcome-sync',
+    cron: '30 4 * * *',
+    description: 'Sync outcome data from connected sources (Google Search Console)',
+    task: () => OutcomeSyncService.syncAll(),
   },
   {
     id: 'kpi-snapshot',

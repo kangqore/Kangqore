@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback } from 'react'
 import { getVisitorUuid } from './useVisitorIdentity'
+import { LANDING_PATH, isPublicWebsitePath } from '../lib/sitePaths'
 
 const API = import.meta.env.VITE_BACKEND_URL || ''
 const BATCH_INTERVAL = 5000
@@ -47,6 +48,9 @@ export default function useFootprintTracker() {
 
   const push = useCallback((type, path, data = {}) => {
     if (!hasPerformanceConsent()) return;
+    // Website footprints only: nothing from a session that started in the OS,
+    // admin or auth flows, and nothing recorded on such a page.
+    if (!isPublicWebsitePath(LANDING_PATH) || !isPublicWebsitePath(path)) return;
     queueRef.current.push({ type, path, data })
     if (!timerRef.current) {
       timerRef.current = setInterval(flush, BATCH_INTERVAL)

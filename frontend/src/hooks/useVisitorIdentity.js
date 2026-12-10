@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { isOnWebsite } from '../lib/sitePaths'
 
 const API = import.meta.env.VITE_BACKEND_URL || ''
 const UUID_KEY = 'kq_visitor_uuid'
@@ -40,7 +41,13 @@ let _cachedUuid = null
 let _cachedSessionUuid = null
 let _cachedVisitorId = null
 
-export function getVisitorUuid() { return _cachedUuid }
+// Falls back to the id stored by an earlier website visit, so callers such as
+// the signup stitch still find the visitor on pages where identification is
+// skipped (the OS, auth flows). It never creates an id.
+export function getVisitorUuid() {
+  if (_cachedUuid) return _cachedUuid
+  try { return localStorage.getItem(UUID_KEY) } catch { return null }
+}
 export function getVisitorId()   { return _cachedVisitorId }
 export function getSessionUuid() {
   if (!_cachedSessionUuid) {
@@ -59,6 +66,13 @@ export default function useVisitorIdentity() {
 
   useEffect(() => {
     if (_cachedUuid) return
+
+    // Website visitors only: the OS, admin and auth flows neither create nor
+    // update a visitor record. getVisitorUuid() still returns a stored id.
+    if (!isOnWebsite()) {
+      setState({ visitorUuid: getVisitorUuid(), visitorId: null, ready: true })
+      return
+    }
 
     let uuid = localStorage.getItem(UUID_KEY)
     if (!uuid) {

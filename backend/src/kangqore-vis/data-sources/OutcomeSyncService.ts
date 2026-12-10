@@ -2,12 +2,12 @@
 // VIS 3.4 — Outcome Telemetry sync
 //
 // Runs every registered adapter and persists whatever real data connected
-// ones return. As of this build, all 7 adapters (GSC/GA4/Bing/Ahrefs/
-// Semrush/Lighthouse/AnswerEngine) are unconnected — no credentials exist —
-// and none override fetch(), so this is a correct, honest no-op today: 0
-// connected, 0 outcomes synced. That's the expected result, not a bug.
-// Implementing a real adapter's fetch() (see OutcomeRecord.ts for the
-// contract it must return) is what turns this from plumbing into telemetry.
+// ones return. Google Search Console has a real fetch(); it connects once
+// GSC_SERVICE_ACCOUNT_EMAIL, GSC_PRIVATE_KEY and GSC_SITE_URL are set. The
+// other six (GA4/Bing/Ahrefs/Semrush/Lighthouse/AnswerEngine) still return
+// unconnected. With no credentials this is a correct no-op: 0 connected,
+// 0 outcomes synced. A record with a dedupeKey is upserted on it, so
+// re-reading a rolling window updates rows rather than duplicating them.
 // ---------------------------------------------------------------------------
 
 import { prisma } from '../../lib/prisma';
@@ -23,6 +23,28 @@ export interface SyncResult {
 }
 
 export class OutcomeSyncService {
+  /** One outcome row: upserted on its dedupeKey when it has one, else added. */
+  static async persist(dataSourceId: string, rec: OutcomeRecord): Promise<void> {
+    const data = {
+      dataSourceId,
+      blueprintId: rec.blueprintId ?? null,
+      subject: rec.subject ?? null,
+      metric: rec.metric,
+      value: rec.value,
+      measuredAt: rec.measuredAt,
+      raw: rec.raw as any,
+    };
+    if (rec.dedupeKey) {
+      await prisma.kangqoreVisOutcome.upsert({
+        where: { dedupeKey: rec.dedupeKey },
+        create: { ...data, dedupeKey: rec.dedupeKey },
+        update: { ...data, capturedAt: new Date() },
+      });
+      return;
+    }
+    await prisma.kangqoreVisOutcome.create({ data });
+  }
+
   static async syncAll(): Promise<SyncResult> {
     await DataSourceRegistry.ensurePersistedRecords();
 
@@ -43,16 +65,7 @@ export class OutcomeSyncService {
           connected++;
           const records = (Array.isArray(result.data) ? result.data : []) as OutcomeRecord[];
           for (const rec of records) {
-            await prisma.kangqoreVisOutcome.create({
-              data: {
-                dataSourceId: dataSource.id,
-                blueprintId: rec.blueprintId,
-                metric: rec.metric,
-                value: rec.value,
-                measuredAt: rec.measuredAt,
-                raw: rec.raw as any,
-              },
-            });
+            await this.persist(dataSource.id, rec);
             outcomesSynced++;
           }
           await prisma.kangqoreVisIngestionJob.update({
