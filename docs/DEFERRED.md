@@ -11,7 +11,7 @@ commit — this file tracks open debt only, not history.
 Severity: **P1** = wrong/broken, fix before it reaches users · **P2** = missing
 capability with a real cost · **P3** = tidy-up.
 
-Last updated: 2026-08-30
+Last updated: 2026-12-11
 
 ---
 
@@ -56,12 +56,51 @@ Long-standing, tracked in memory. Each degrades a feature to warnings or stubs:
 
 - `BRAVE_SEARCH_API_KEY` / `SERPER_API_KEY` / `TAVILY_API_KEY` — KIMMP Scout web
   intelligence. Currently logs `All providers failed` on every cycle.
-- `PAGESPEED_API_KEY` (or any of the six others) — VIS Outcome Ledger has no
-  real data source.
+- VIS outcome data — Google Search Console is built and waiting on the domain
+  (next entry). The other six adapters (GA4, Bing, Ahrefs, Semrush, Lighthouse
+  via `PAGESPEED_API_KEY`, answer engine) still have no `fetch()`.
 - Anthropic API credits — exhausted; HANUMANAS debate phase fails with a billing
   error, butler falls back to the local 3B model.
 - ElevenLabs — account is on the free plan, so TTS is blocked pending upgrade or
   a vendor swap.
+
+### Google Search Console go-live — VIS outcome data (P2)
+
+The adapter, the outcome-sync job and the three Overview cards (organic
+impressions, organic clicks, average position, all over 28 days) are built and
+tested against a mocked Google API, and switched off. Today `POST
+/api/admin/kangqore-vis/sources/sync` returns `{adaptersChecked: 7, connected:
+0}` and the cards say `unconnected`. The first live sync is the only test of
+the real API.
+
+- **Blocked by:** the domain (above): Search Console has nothing to report for
+  a site that is not on the internet.
+- **Where:** `backend/src/kangqore-vis/data-sources/adapters/GoogleSearchConsole.ts`
+  and `gscMapping.ts`; `KpiAggregator.searchConsole()`; cron job `outcome-sync`.
+- **Go-live checklist:**
+  1. Register the domain and deploy the site.
+  2. In Search Console, add a **Domain** property and verify it with the DNS
+     TXT record it gives you.
+  3. In Google Cloud, create a project and enable the *Google Search Console
+     API*.
+  4. Create a service account (no roles needed) and a JSON key for it.
+  5. In Search Console → Settings → Users and permissions, add the service
+     account's email as a user (Restricted is enough).
+  6. Set in the root `.env` (compose passes them through) and in production:
+     `GSC_SERVICE_ACCOUNT_EMAIL` (`client_email` from the key),
+     `GSC_PRIVATE_KEY` (`private_key`; `\n` may stay escaped),
+     `GSC_SITE_URL=sc-domain:<domain>`.
+  7. Recreate the backend: `docker compose up -d --no-deps core-backend`.
+  8. Check: Systems → VIS → Sources & Cron shows `google-search-console` as
+     connected.
+  9. Run `outcome-sync` once ("Run now"), then enable it (daily at 04:30,
+     before the 05:00 KPI snapshot). Enabling is held in memory and lost on a
+     backend restart (see the VIS tidy-ups entry). To start every VIS job
+     enabled instead, add `KANGQORE_VIS_CRON_ENABLED: "true"` to core-backend's
+     `environment` in `docker-compose.yml` (it has no `env_file`, so `.env`
+     alone does not reach it).
+  10. Check the Overview cards: `empty` until Google has data for the site
+      (expect a few days of crawling), then `live` with the 28-day numbers.
 
 ---
 
@@ -98,6 +137,146 @@ that is briefly down loses the event permanently; the failure is visible in
 
 - **Where:** `backend/src/kangqore-view/developer/AppWebhookService.ts`
 - **Wants:** backoff retry, or a replay endpoint over the recorded rows.
+
+### The concierge knowledge base is read from a folder that does not exist (P1)
+
+`path.resolve(__dirname, '../../knowledge-base')` in both files below resolves
+to `backend/src/kangqore-view/knowledge-base`, which exists nowhere. The 13
+files are in `backend/knowledge-base/`. The backend logs `KB directory not
+found: /app/backend/src/kangqore-view/knowledge-base`, and the WAANDA/KIMMP
+concierge knowledge base is empty on every machine.
+
+- **Where:** `backend/src/kangqore-view/kimmp/knowledge/KbLoader.ts:39`,
+  `backend/src/kangqore-view/waanda/intelligence/ConciergeRetrieval.ts:166`.
+- **Fix:** point both at `backend/knowledge-base` (four levels up), with a
+  `process.cwd()` fallback as `FaqBank` has. The folder is now in the backend
+  image and mounted in compose (VIS restore, 2026-12-07). Left alone there
+  because it changes what the concierge answers.
+
+### VIS performance figures still count OS pages (P2)
+
+`WebVitalsCollector.rollup()` takes the latest 5,000 samples of a metric with
+no URL filter. New OS samples stopped on 2026-12-07, but the old ones were kept
+by decision, so they still count: 1,856 of the latest 5,000 LCP samples (37%)
+were OS pages that day. OS share per metric: CLS 2,460/6,783, FCP 3,435/7,474,
+INP 1,853/4,418, LCP 2,110/5,672, TTFB 4,236/12,863.
+
+- **Where:** `backend/src/kangqore-vis/performance/WebVitalsCollector.ts`
+- **Fix:** filter the rollup with `isPublicWebsitePath` (`core/sitePaths.ts`),
+  or to samples linked to a blueprint. Mahesh's call: it changes the numbers
+  shown on Systems → VIS → Performance.
+
+### The VIS publish gate is enforced only in the dashboard (P2)
+
+"Check & publish" runs the publish checklist before it publishes, but
+`PATCH /api/admin/kangqore-vis/blueprints/:id` passes the request body
+straight to Prisma: no preflight and no field allow-list. In `blocking`
+governance mode a direct API call can still publish a page that fails the
+checklist. In the default `audit` mode nothing blocks anyway.
+
+- **Where:** `backend/src/kangqore-vis/content-mapping/routes.ts` (`PATCH /:id`)
+- **Fix:** when the body sets `status: 'PUBLISHED'`, run
+  `PreflightService.canPublish()` and answer 422 if it fails; allow-list the
+  writable fields.
+
+### `VerticalEdition.hanumanasProfile` has no database column (P2)
+
+Left by the AEGIS→HANUMANAS rename: the schema field (`schema.prisma`,
+`model VerticalEdition`) has no `@map`, but the column is still
+`aegisProfile`, and no migration ever created either name. Any Prisma read or
+write of the field fails with "column does not exist". `prisma migrate diff`
+shows it.
+
+- **Where:** `backend/prisma/schema.prisma` (`VerticalEdition`); used in
+  `backend/src/kangqore-view/kimmp/routes.ts`.
+- **Fix:** add `@map("aegisProfile")`, or a migration renaming the column.
+
+### Anyone can link a visitor to any user (P2)
+
+`POST /api/public/visitor/stitch` takes `{visitorUuid, userId}` with no
+authentication and sets `stitchedToId`. Anyone who knows a visitor UUID can
+attach that visitor's history to any user id.
+
+- **Where:** `backend/src/routes/visitor.ts:317` (mounted at
+  `/api/public/visitor`).
+- **Fix:** take the user id from the authenticated session, not the body.
+
+### Backend tests never run in CI (P2)
+
+No workflow runs the backend Jest suites: `nightly-chaos.yml` runs `tsc`, a
+smoke script and the chaos scripts; `deploy.yml` runs the redirect tests. The
+VIS suites (11 suites, 113 tests) and the rest pass or fail unseen. Locally,
+with Postgres running, 4 of 32 suites fail (2 of 154 tests), none of them VIS:
+both `02-upstream-immutability` suites cannot compile (`glob` has no type
+declarations installed) and both `08-decision-evidence` suites select
+`evidence` and `reasoning`, which `KimmpDecision` does not have. With the
+Postgres container stopped, four more suites fail (8 suites, 6 tests).
+
+- **Fix:** a CI job running `npx jest --runInBand` for the suites that need no
+  database, then fix or quarantine the rest.
+
+### The backend is OOM-killed on this machine (P2)
+
+`kangqore-core-backend` was killed four times on 2026-12-07 (`OOMKilled`, exit
+137) 12–26 minutes after start: about 1.4 GiB steady, then a spike. The Docker
+VM has 3.8 GiB and the Supabase VisitorsApp stack takes about 1.5 GiB. The
+container has no memory limit and restart policy `no`, so it stays down.
+
+- **Fix:** find the spike (heap snapshot near the 12-minute mark), set a memory
+  limit and `restart: unless-stopped`, or raise the Docker VM memory.
+
+### The sitemap omits about 20 public routes (P2)
+
+`shared/siteRoutes.json` (106 routes) leaves out pages the app serves: `/industries`,
+`/trust` and two sub-pages, `/marketplace`, `/developers`, `/solutions`,
+`/enterprise-superset`, `/team`, `/culture`, `/kangqore-faqs`, `/podcast(s)`,
+`/white-papers`, `/bids`, `/bids-request`, `/eqore-ai`,
+`/services/post-delivery-support`.
+
+- **Where:** `scripts/generate-sitemap.mjs` (`STATIC_URLS`).
+- **Decide:** which are indexable. `npm run audit:site-paths` checks only the
+  other direction (every manifest route exists in the app).
+
+### Kangqore VIS tidy-ups (P3)
+
+Found during the VIS restore (2026-12-07 to 12-11). Each is small.
+
+- `cwv-rollup` cron computes rollups and throws them away; nothing stores them
+  (`cron/KangqoreVisCronManager.ts`).
+- VIS cron on/off is held in memory and lost on every backend restart.
+- Systems → VIS summary still says "Active Modules (14)" over a hard-coded list
+  that no longer matches `backend/src/kangqore-vis/`
+  (`frontend/src/os/features/systems/index.tsx`, `VisTab`).
+- `GET /api/admin/kangqore-vis/entities/:slug` has no auth although it sits
+  under the admin prefix; the public `useEntity` hook depends on that
+  (`frontend/src/kangqore-vis/hooks/useEntity.js`). Move it to a public path,
+  then guard the admin one.
+- `gray-matter` is unused and cannot run under the `js-yaml ^4` override
+  (it calls the removed `safeLoad`): remove the dependency.
+- Auth pages count as website pages for page speed: `/login` has 2,538
+  samples, and `/register`, `/signup`, `/forgot-password`, `/reset-password`
+  have more. Decide whether they are OS-side (`core/sitePaths.ts`, both copies).
+- Sample URLs with a trailing slash or a retired slug stay unlinked
+  (`/services/` 38, `/industries/` 24, `/departments/` 22,
+  `/services/modernization-infrastructure` 141,
+  `/services/enterprise-platform-integration` 71): normalise the slash at
+  ingest.
+- A database seeded by the old VIS seed keeps its 32 stale rows (source
+  `seed`, `/department/<old-slug>`, three wrong industry slugs); the new
+  seeder leaves them. Archive with
+  `UPDATE kangqore_vis_page_blueprints SET status='ARCHIVED' WHERE source='seed'`
+  plus a `url NOT IN (…manifest paths…)` guard.
+- The seeder never archives a page removed from the site.
+- Publish checklist `parent-hub-linked` exempts only HOME, so department pages
+  (themselves hubs) and company pages always fail it
+  (`governance/PublishChecklist.ts`).
+- `/health` answers 200 with the database down (seen 2026-12-11 after Postgres
+  had been stopped for 3 days).
+- Redis `ECONNREFUSED 127.0.0.1:6379` noise in the backend log: some module
+  ignores `REDIS_URL`.
+- The `COPY shared` and `COPY backend/knowledge-base` lines in
+  `backend/Dockerfile` have not been through an image build yet (the compose
+  mounts are verified).
 
 ---
 
